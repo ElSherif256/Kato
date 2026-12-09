@@ -1,0 +1,454 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار النحو والصرف التفاعلي — من بين السطور</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            slateCard: '#121826',
+            slateElevated: '#1a2336',
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b0f17;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .arabic-verse {
+      font-family: 'Amiri', serif;
+      line-height: 2.1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Ambient Background Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="app" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="rounded-3xl bg-slateCard/90 border border-slate-800/90 shadow-2xl p-5 sm:p-8 mb-6 backdrop-blur-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold mb-3">
+            <span>✦</span>
+            <span>النحو والصرف النظري — أسئلة دقيقة من بين السطور</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug">
+            الاختبار التفاعلي الشامل في النحو والصرف
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            اختبر تمكنك من المسائل النحوية والصرفية الدقيقة في ٣٠ سؤال اختيار من متعدد، و١٠ أسئلة صح وخطأ، وسؤال مقالي تحليلي مع شروحات فورية من المقرر.
+          </p>
+        </div>
+
+        <!-- Quick Stats / Controls -->
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+          <button
+            id="toggleRevealModeBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-slateElevated hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+            title="إظهار الإجابات والشروحات فورًا أو إخفاؤها حتى الإجابة"
+          >
+            <span id="revealModeIcon">👁️</span>
+            <span id="revealModeLabel">إخفاء الإجابات قبل الحل</span>
+          </button>
+
+          <button
+            id="restartQuizBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>↻</span>
+            <span>إعادة الاختبار</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Score & Progress Bar -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1.5 rounded-xl bg-slateElevated text-slate-200 border border-slate-700/70">
+              الدرجة الموضوعية: <strong id="scoreDisplay" class="text-amber-400">0</strong> / <strong id="maxScoreDisplay">40</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              صحيح: <strong id="correctCountDisplay">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/25">
+              خطأ: <strong id="wrongCountDisplay">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-300 border border-sky-500/25">
+              المُجاب عنها: <strong id="answeredCountDisplay">0</strong> / <strong id="totalQuestionsCountDisplay">41</strong>
+            </span>
+          </div>
+
+          <div class="text-xs sm:text-sm font-bold text-amber-300" id="progressPercentText">
+            نسبة التقدم: 0%
+          </div>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-slate-700/60">
+          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-amber-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section Navigation Tabs -->
+    <nav aria-label="أقسام الاختبار" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
+      <button
+        type="button"
+        data-tab="all"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/15"
+      >
+        <span>الاختبار الكامل</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slate-950/20 text-xs">41</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="mcq"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>الاختيار من متعدد</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">30</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="tf"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>صح وخطأ</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">10</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="essay"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>السؤال المقالي</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">1</span>
+      </button>
+    </nav>
+
+    <!-- Filter & View Toolbar -->
+    <div id="filterToolbar" class="flex flex-wrap items-center justify-between gap-3 mb-6 px-4 py-3 rounded-2xl bg-slateCard/70 border border-slate-800/80">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm text-slate-400 font-semibold">تصفية الأسئلة:</span>
+        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 cursor-pointer">الكل</button>
+        <button type="button" data-filter="unanswered" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer">غير المُجاب عنها</button>
+        <button type="button" data-filter="incorrect" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-rose-500/40 cursor-pointer">المخطأ فيها</button>
+        <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-emerald-500/40 cursor-pointer">الصحيحة</button>
+      </div>
+
+      <button
+        id="showSummaryBtn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/15 transition cursor-pointer"
+      >
+        عرض تقرير النتيجة النهائية 📊
+      </button>
+    </div>
+
+    <!-- Summary Report Modal / Section -->
+    <section id="summarySection" class="hidden mb-8 rounded-3xl bg-gradient-to-br from-slateCard via-slateElevated to-slateCard border border-amber-400/40 shadow-2xl p-6 sm:p-8 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-700/70">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold mb-2">تقرير الأداء والنتيجة</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ملخص نتيجتك في الاختبار</h2>
+        </div>
+        <button
+          id="closeSummaryBtn"
+          type="button"
+          class="self-start sm:self-center px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-600 cursor-pointer"
+        >
+          العودة للأسئلة ✕
+        </button>
+      </div>
+
+      <div id="summaryContent" class="mt-6"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <main id="questionsContainer" class="space-y-5"></main>
+
+    <!-- Bottom Finish Bar -->
+    <div class="mt-10 rounded-3xl bg-slateCard/90 border border-slate-800 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg font-bold text-white">هل أتممت إجاباتك؟</h3>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">يمكنك مراجعة تقريرك التفصيلي حسب القسم أو إعادة بدء الاختبار في أي وقت.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="bottomSummaryBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer"
+        >
+          اعتماد وعرض النتيجة النهائية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Inline Notification Banner (No alert() used anywhere) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. بيانات الأسئلة الكاملة من ملف "النحو والصرف النظري.pdf"
+    // =========================================================================
+    const MCQ_QUESTIONS = [
+      {
+        id: 'mcq-1',
+        num: 1,
+        section: 'mcq',
+        topic: 'علامات الفعل والحروف',
+        question: 'إلحاق تاء التأنيث الساكنة بالحرفين (رُبَّ) و(ثُمَّ) في قول بعض العرب (رُبَّت) و(ثُمَّت) يُعدّ:',
+        options: [
+          'علامةً على أن الحرفين مبنيان على السكون',
+          'لتأنيث اللفظ فقط، وهو نادر في كلامهم',
+          'دليلًا على أنهما اسما فعل أمر',
+          'لبيان أن الفعل الماضي يقبل تاء التأنيث'
+        ],
+        correctIndex: 1,
+        explanation: 'نصّ المقرر في التمهيد على أن قول بعض العرب (رُبَّت) و(ثُمَّت) باتصال التاء الساكنة بالحرفين (رُبَّ) و(ثُمَّ) إنما هو لتأنيث اللفظ فقط، وهو نادر في كلامهم.'
+      },
+      {
+        id: 'mcq-2',
+        num: 2,
+        section: 'mcq',
+        topic: 'أقسام الفعل واسم الفعل',
+        question: 'الكلمة التي تدل على طلب الفعل بعد زمن التكلم ولا تقبل ياء المخاطبة ولا نون التوكيد تُسمَّى:',
+        options: [
+          'فعل أمر مبني على السكون',
+          'فعلًا مضارعًا مؤكدًا وجوبًا',
+          'اسم فعل أمر، نحو: (صه) و(مه)',
+          'فعلًا ماضيًا مقدرًا'
+        ],
+        correctIndex: 2,
+        explanation: 'إذا دلّت الكلمة على طلب فعل شيء بعد زمن التكلم ولم تقبل ياء المخاطبة ولا نون التوكيد سُمّيت «اسم فعل أمر»، نحو: (صه) و(مه).'
+      },
+      {
+        id: 'mcq-3',
+        num: 3,
+        section: 'mcq',
+        topic: 'مضارعة الفعل المضارع للاسم',
+        question: 'وجه شبه الفعل المضارع بالاسم الذي هو اسم الفاعل في «الجريان على نفس الحركة والسكون» يتضح في:',
+        options: [
+          'دلالة كليهما على الزمان الماضي',
+          'تشابه (يَعْلَمُ) و(عَالِمُ) في توالي الحركة والسكون',
+          'دخول لام الجحود عليهما',
+          'بنائهما على الفتح دائمًا'
+        ],
+        correctIndex: 1,
+        explanation: 'أوضح المقرر أن الفعل المضارع واسم الفاعل يتشابهان في توالي الحركة والسكون؛ فإن (يَعْلَمُ) مثل (عَالِمُ) في الحركة والسكون (حركة، حركة، سكون، حركة).'
+      },
+      {
+        id: 'mcq-4',
+        num: 4,
+        section: 'mcq',
+        topic: 'أحرف المضارعة واللهجات',
+        question: 'تُكسر أحرف المضارعة في لهجة «التلتلة» عند قبيلة:',
+        options: [
+          'تميم',
+          'قريش',
+          'هراء (كما ورد في الملف)',
+          'كنانة'
+        ],
+        correctIndex: 2,
+        explanation: 'ورد في المقرر التنبيه على لهجة «التلتلة» بقبيلة «هراء» حيث يُكسر فيها حرف المضارعة.'
+      },
+      {
+        id: 'mcq-5',
+        num: 5,
+        section: 'mcq',
+        topic: 'حذف حرف المضارعة',
+        question: 'عند حذف حرف التاء في مثل قوله تعالى: (تنزَّلُ الملائكة) — والأصل (تتنزَّلُ) — ذهب فريق من النحاة إلى أن المحذوفة هي التاء الثانية لأن:',
+        options: [
+          'الأولى زائدة على الماضي',
+          'التكرار حدث بالثانية، والأولى جاءت لمعنى (الدلالة على المضارع) فهي أولى بالبقاء',
+          'التاء الثانية علامة تأنيث أصلية',
+          'الفعل رباعي وليس خماسيًا'
+        ],
+        correctIndex: 1,
+        explanation: 'ذكر المقرر رأيين في التاء المحذوفة: فريق يرى أن الأولى حُذفت لزيادتها على الماضي، وفريق يرى أن الثانية حُذفت لأن التكرار حدث بها ولأن الأولى جاءت لمعنى (الدلالة على المضارع) فما جاء لمعنى أولى بالبقاء.'
+      },
+      {
+        id: 'mcq-6',
+        num: 6,
+        section: 'mcq',
+        topic: 'دلالة الفعل المضارع',
+        question: 'يتجرد الفعل المضارع للدلالة على «الحال وحده» إذا دخلت عليه:',
+        options: [
+          'السين أو سوف',
+          'لن',
+          'لام التوكيد، نحو: (إنّي ليحزنني...) أو (ما) النافية',
+          'إن الشرطية'
+        ],
+        correctIndex: 2,
+        explanation: 'يتجرد المضارع للحال وحده إذا دخلت عليه لام التوكيد نحو: (إنّي ليحزنني...)، أو (ما) النافية نحو: (وما تدري بأي أرض تموت...)، أو جاء معه ظرف دال على الحال.'
+      },
+      {
+        id: 'mcq-7',
+        num: 7,
+        section: 'mcq',
+        topic: 'بناء الأفعال وإعرابها',
+        question: 'الأصل في الأفعال عند جمهور النحاة هو:',
+        options: [
+          'الإعراب، والفرع البناء',
+          'البناء، والفرع الإعراب',
+          'البناء على الكسر',
+          'الإعراب بالحركات المقدرة دائمًا'
+        ],
+        correctIndex: 1,
+        explanation: 'نصّ المقرر على أن الأصل في الأفعال هو البناء، والأصل في الأسماء هو الإعراب، وهو مذهب جمهور النحاة.'
+      },
+      {
+        id: 'mcq-8',
+        num: 8,
+        section: 'mcq',
+        topic: 'بناء الفعل المضارع',
+        question: 'في مثل قوله تعالى: (لا تتبعان) و(فإما ترين من البشر)، يُعدّ الفعل المضارع في (لا تتبعان) و(فإما ترين):',
+        options: [
+          'مبنيًا على الفتح لاتصاله بنون التوكيد المباشرة',
+          'معربًا؛ لأن نون التوكيد فيه غير مباشرة',
+          'مبنيًا على السكون لاتصاله بنون النسوة',
+          'مجزومًا بحذف النون لأنه من الأفعال الخمسة'
+        ],
+        correctIndex: 1,
+        explanation: 'جاء في الملحوظة أن نون التوكيد غير المباشرة لا يُبنى معها الفعل المضارع؛ إذ يفصل بين الفعل ونون التوكيد ضمير محذوف أو ملفوظ (كألف الاثنين أو واو الجماعة أو ياء المخاطبة المحذوفة).'
+      },
+      {
+        id: 'mcq-9',
+        num: 9,
+        section: 'mcq',
+        topic: 'نون التوكيد والوقف',
+        question: 'ورود (لنسفعًا) و(ليكونًا) في رسم المصحف بالألف بدلًا من النون الساكنة في بعض المواضع يُعزى إلى:',
+        options: [
+          'إعمال نون التوكيد الخفيفة عمل الثقيلة',
+          'مراعاة الوقف',
+          'قلب نون النسوة ألفًا',
+          'حذف حرف العلة لالتقاء الساكنين'
+        ],
+        correctIndex: 1,
+        explanation: 'نبه المقرر إلى أن مجيء (لنسفعًا) و(ليكونًا) ونحوها بالألف إنما هو مراعاة للوقف؛ لأن الوقف على النون الخفيفة المفتوح ما قبلها يكون بالألف.'
+      },
+      {
+        id: 'mcq-10',
+        num: 10,
+        section: 'mcq',
+        topic: 'توكيد الأفعال بالنون',
+        question: 'يُمتنع توكيد الفعل المضارع بالنون إذا:',
+        options: [
+          'وقع في جواب قسم مثبت متصل باللام دالّ على الاستقبال',
+          'وقع بعد (إمّا) الشرطية',
+          'وقع بعد طلب محض',
+          'كان منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام'
+        ],
+        correctIndex: 3,
+        explanation: 'يمتنع توكيد الفعل المضارع إذا فقد شرطًا أو أكثر من شروط الوجوب الأربعة، ومن ذلك: أن يكون منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام.'
+      },
+      {
+        id: 'mcq-11',
+        num: 11,
+        section: 'mcq',
+        topic: 'حالات التوكيد الجائز',
+        question: 'يُعدّ توكيد الفعل المضارع بالنون «قليلًا» إذا وقع بعد:',
+        options: [
+          'الاستفهام',
+          'لا الناهية',
+          'لا النافية؛ لأنها تشبه لا الناهية في صورتها (لفظها)',
+          'لام الأمر'
+        ],
+        correctIndex: 2,
+        explanation: 'ذكر المقرر أن التوكيد الجائز يقلّ بعد (لا) النافية؛ لأنها تشبه (لا) الناهية في صورتها أي لفظها، نحو: (واتقوا فتنة لا تصيبن الذين ظلموا منكم خاصة).'
+      },
+      {
+        id: 'mcq-12',
+        num: 12,
+        section: 'mcq',
+        topic: 'توكيد المضارع المسند لألف الاثنين',
+        question: 'عند توكيد الفعل المضارع المسند إلى «ألف الإثنين» بالنون الثقيلة (مثل: يفتحان + أنَّ):',
+        options: [
+          'تُحذف ألف الإثنين لالتقاء الساكنين',
+          'يُؤكَّد بالنون الخفيفة جوازًا',
+          'تُحذف نون الرفع لكراهة توالي الأمثال، وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة',
+          'يُبنى الفعل على السكون'
+        ],
+        correctIndex: 2,
+        explanation: 'يُؤكَّد المسند لألف الإثنين بالنون الثقيلة فقط، فتُحذف نون الرفع لكراهة توالي الأمثال، وتبقى الألف وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة.'
+      },
+      {
+        id: 'mcq-13',
+        num: 13,
+        section: 'mcq',
+        topic: 'توكيد المعتل بالواو أو الياء',
+        question: 'عند توكيد الفعل المعتل الآخر بالواو أو الياء (مثل: يدعو، يقضي) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
+        options: [
+          'تبقى واو الجماعة أو ياء المخاطبة وتُحذف نون التوكيد',
+          'تُحذف واو الجماعة وتبقى الضمة دليلًا عليها، وتُحذف الياء وتبقى الكسرة دليلًا عليها',
+          'تُقلب الواو واليا
