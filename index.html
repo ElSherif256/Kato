@@ -4,29 +4,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار النحو والصرف التفاعلي — من بين السطور</title>
+  <title>بنك امتحانات النحو والصرف التفاعلي — إعداد: كاتو ومصطفى الجوهري</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
+            sans: ['Cairo', 'Tajawal', 'sans-serif'],
+            serif: ['Amiri', 'serif']
           },
           colors: {
-            obsidian: '#0b0f17',
-            slateCard: '#121826',
-            slateElevated: '#1a2336',
-            gold: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            }
+            ink: '#070b14',
+            card: '#0f172a',
+            elevated: '#182238'
           }
         }
       }
@@ -34,24 +28,23 @@
   </script>
   <style>
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #0b0f17;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #070b14;
       color: #f8fafc;
       overflow-x: hidden;
     }
 
-    .arabic-verse {
+    .verse-font {
       font-family: 'Amiri', serif;
-      line-height: 2.1;
+      line-height: 2.05;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: #0b1120;
     }
     ::-webkit-scrollbar-thumb {
       background: #334155;
@@ -61,10 +54,10 @@
       background: #f59e0b;
     }
 
-    @keyframes fadeSlideUp {
+    @keyframes fadeIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -72,1477 +65,1865 @@
       }
     }
 
-    .animate-fade-up {
-      animation: fadeSlideUp 0.28s ease-out forwards;
+    .fade-in {
+      animation: fadeIn 0.24s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen bg-obsidian text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
-  <!-- Ambient Background Glow -->
+<body class="min-h-screen bg-ink text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Ambient Background Glows -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-    <div class="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute -top-36 right-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute top-1/2 left-0 w-96 h-96 rounded-full bg-violet-500/10 blur-3xl"></div>
     <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
   </div>
 
   <!-- Main Container -->
-  <div id="app" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-    <!-- Header -->
-    <header class="rounded-3xl bg-slateCard/90 border border-slate-800/90 shadow-2xl p-5 sm:p-8 mb-6 backdrop-blur-md">
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Academic Header -->
+    <header class="rounded-3xl bg-card/95 border border-slate-800 shadow-2xl p-5 sm:p-8 mb-6 backdrop-blur-md">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold mb-3">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold mb-3">
             <span>✦</span>
-            <span>النحو والصرف النظري — أسئلة دقيقة من بين السطور</span>
+            <span>جامعة دمنهور • كلية الآداب • قسم اللغة العربية • النحو والصرف (الفعل المضارع والأسماء)</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug">
-            الاختبار التفاعلي الشامل في النحو والصرف
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-snug">
+            بنك امتحانات النحو والصرف التفاعلي
           </h1>
-          <p class="text-amber-300/95 text-xs sm:text-sm font-bold mt-2">
-            إعداد: كاتو ومصطفى الجوهري
-          </p>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-            اختبر تمكنك من المسائل النحوية والصرفية الدقيقة في ٣٠ سؤال اختيار من متعدد، و١٠ أسئلة صح وخطأ، وسؤال مقالي تحليلي مع شروحات فورية من المقرر.
-          </p>
+          <div class="mt-2.5 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-2xl bg-gradient-to-l from-amber-500/20 to-emerald-500/15 border border-amber-400/40">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-amber-200 text-sm sm:text-base font-black">إعداد: كاتو ومصطفى الجوهري</span>
+          </div>
+          <p id="examMetaText" class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed max-w-3xl"></p>
         </div>
 
-        <!-- Quick Stats / Controls -->
+        <!-- Per-Tab Mode & Reset Controls -->
         <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
           <button
-            id="toggleRevealModeBtn"
+            id="modeToggleBtn"
             type="button"
-            class="px-4 py-2.5 rounded-2xl bg-slateElevated hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
-            title="إظهار الإجابات والشروحات فورًا أو إخفاؤها حتى الإجابة"
+            class="px-4 py-3 rounded-2xl bg-elevated hover:bg-slate-700/80 border border-slate-700 text-slate-100 text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer shadow-md"
           >
-            <span id="revealModeIcon">👁️</span>
-            <span id="revealModeLabel">إخفاء الإجابات قبل الحل</span>
+            <span id="modeIcon">📝</span>
+            <span id="modeLabel">وضع الاختبار التفاعلي</span>
           </button>
 
           <button
-            id="restartQuizBtn"
+            id="resetBtn"
             type="button"
-            class="px-4 py-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer"
+            class="px-4 py-3 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-300 text-xs sm:text-sm font-extrabold transition flex items-center gap-2 cursor-pointer"
           >
             <span>↻</span>
-            <span>إعادة الاختبار</span>
+            <span>إعادة تعيين هذا التبويب</span>
           </button>
         </div>
       </div>
 
-      <!-- Live Score & Progress Bar -->
-      <div class="mt-6 pt-6 border-t border-slate-800/80">
+      <!-- Three Completely Independent Tabs -->
+      <div class="mt-6 pt-6 border-t border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" role="tablist" aria-label="تبويبات الاختبارات والامتحانات">
+          <!-- Tab 1: PDF Comprehensive Quiz -->
+          <button
+            type="button"
+            role="tab"
+            id="tabPdf"
+            data-exam="pdfQuiz"
+            class="exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2"
+          >
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-xl bg-violet-400 text-slate-950 text-xs font-black">اختبار المقرر الشامل (PDF)</span>
+              <span id="badgePdf" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 text-slate-300 border border-slate-700">0 / 40</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-white mt-1">
+              من «النحو والصرف النظري.pdf»
+            </div>
+            <div class="text-xs text-slate-400">
+              ٣٠ اختيار من متعدد + ١٠ صح وخطأ + سؤال مقالي (اقتران جواب الشرط بالفاء)
+            </div>
+          </button>
+
+          <!-- Tab 2: Exam 2025 -->
+          <button
+            type="button"
+            role="tab"
+            id="tab2025"
+            data-exam="exam2025"
+            class="exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2"
+          >
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 text-xs font-black">امتحان 2025 (2025 / 2026م)</span>
+              <span id="badge2025" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 text-slate-300 border border-slate-700">0 / 60</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-white mt-1">
+              تاريخ الامتحان: ٢٣ / ١٢ / ٢٠٢٥م • الفصل الأول
+            </div>
+            <div class="text-xs text-slate-400">
+              ٤٥ اختيار من متعدد + ١٥ صح وخطأ + السؤال الثالث المقالي (الشواهد)
+            </div>
+          </button>
+
+          <!-- Tab 3: Exam 2024 -->
+          <button
+            type="button"
+            role="tab"
+            id="tab2024"
+            data-exam="exam2024"
+            class="exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2"
+          >
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-xl bg-emerald-400 text-slate-950 text-xs font-black">امتحان 2024 (2024 / 2025م)</span>
+              <span id="badge2024" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 text-slate-300 border border-slate-700">0 / 60</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-white mt-1">
+              تاريخ الامتحان: ٣٠ / ١٢ / ٢٠٢٤م • الفصل الأول
+            </div>
+            <div class="text-xs text-slate-400">
+              ٤٥ اختيار من متعدد + ١٥ صح وخطأ + السؤال الثالث المقالي (جمع المؤنث السالم)
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Per-Tab Live Scoreboard & Progress Bar -->
+      <div class="mt-6 pt-6 border-t border-slate-800">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
-            <span class="px-3 py-1.5 rounded-xl bg-slateElevated text-slate-200 border border-slate-700/70">
-              الدرجة الموضوعية: <strong id="scoreDisplay" class="text-amber-400">0</strong> / <strong id="maxScoreDisplay">40</strong>
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/30 font-extrabold">
+              الدرجة الموضوعية: <strong id="scoreVal" class="text-amber-400">0</strong> / <strong id="maxScoreVal">40</strong>
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-              صحيح: <strong id="correctCountDisplay">0</strong>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              صحيح: <strong id="correctVal">0</strong>
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/25">
-              خطأ: <strong id="wrongCountDisplay">0</strong>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              خطأ: <strong id="wrongVal">0</strong>
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-300 border border-sky-500/25">
-              المُجاب عنها: <strong id="answeredCountDisplay">0</strong> / <strong id="totalQuestionsCountDisplay">41</strong>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              المُجاب عنها: <strong id="answeredVal">0</strong> / <strong id="totalVal">41</strong>
             </span>
           </div>
-
-          <div class="text-xs sm:text-sm font-bold text-amber-300" id="progressPercentText">
-            نسبة التقدم: 0%
+          <div id="progressLabel" class="text-xs sm:text-sm font-extrabold text-amber-300">
+            الإنجاز: 0%
           </div>
         </div>
 
-        <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-slate-700/60">
-          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-amber-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-slate-700/70">
+          <div id="progressBar" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-amber-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
     </header>
 
-    <!-- Section Navigation Tabs -->
-    <nav aria-label="أقسام الاختبار" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
-      <button
-        type="button"
-        data-tab="all"
-        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/15"
-      >
-        <span>الاختبار الكامل</span>
-        <span class="px-2 py-0.5 rounded-lg bg-slate-950/20 text-xs">41</span>
-      </button>
-
-      <button
-        type="button"
-        data-tab="mcq"
-        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
-      >
-        <span>الاختيار من متعدد</span>
-        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">30</span>
-      </button>
-
-      <button
-        type="button"
-        data-tab="tf"
-        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
-      >
-        <span>صح وخطأ</span>
-        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">10</span>
-      </button>
-
-      <button
-        type="button"
-        data-tab="essay"
-        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
-      >
-        <span>السؤال المقالي</span>
-        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">1</span>
-      </button>
+    <!-- Per-Tab Section Filter Tabs -->
+    <nav aria-label="أقسام التبويب الحالي" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
+      <button type="button" data-section="all" class="sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer"></button>
+      <button type="button" data-section="mcq" class="sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer"></button>
+      <button type="button" data-section="tf" class="sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer"></button>
+      <button type="button" data-section="essay" class="sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer"></button>
     </nav>
 
-    <!-- Filter & View Toolbar -->
-    <div id="filterToolbar" class="flex flex-wrap items-center justify-between gap-3 mb-6 px-4 py-3 rounded-2xl bg-slateCard/70 border border-slate-800/80">
+    <!-- Per-Tab Status Filter & Live Search Bar -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6 p-4 rounded-2xl bg-card/85 border border-slate-800">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs sm:text-sm text-slate-400 font-semibold">تصفية الأسئلة:</span>
-        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 cursor-pointer">الكل</button>
-        <button type="button" data-filter="unanswered" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer">غير المُجاب عنها</button>
-        <button type="button" data-filter="incorrect" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-rose-500/40 cursor-pointer">المخطأ فيها</button>
-        <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-emerald-500/40 cursor-pointer">الصحيحة</button>
+        <span class="text-xs sm:text-sm text-slate-400 font-bold">تصفية الحالة:</span>
+        <button type="button" data-status="all" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border">الكل</button>
+        <button type="button" data-status="unanswered" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border">غير محلول</button>
+        <button type="button" data-status="correct" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border">صحيح</button>
+        <button type="button" data-status="wrong" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border">خطأ</button>
       </div>
 
-      <button
-        id="showSummaryBtn"
-        type="button"
-        class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/15 transition cursor-pointer"
-      >
-        عرض تقرير النتيجة النهائية 📊
-      </button>
-    </div>
-
-    <!-- Summary Report Modal / Section -->
-    <section id="summarySection" class="hidden mb-8 rounded-3xl bg-gradient-to-br from-slateCard via-slateElevated to-slateCard border border-amber-400/40 shadow-2xl p-6 sm:p-8 animate-fade-up">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-700/70">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold mb-2">تقرير الأداء والنتيجة</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ملخص نتيجتك في الاختبار</h2>
-        </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="ابحث في أسئلة التبويب الحالي..."
+          class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-amber-400 outline-none text-xs sm:text-sm text-slate-100"
+        />
         <button
-          id="closeSummaryBtn"
+          id="showSummaryBtn"
           type="button"
-          class="self-start sm:self-center px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-600 cursor-pointer"
+          class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-md transition cursor-pointer"
         >
-          العودة للأسئلة ✕
+          تقرير النتيجة 📊
         </button>
       </div>
+    </div>
 
-      <div id="summaryContent" class="mt-6"></div>
+    <!-- Per-Tab Score Summary Panel -->
+    <section id="summaryPanel" class="hidden mb-8 rounded-3xl bg-gradient-to-br from-card via-elevated to-card border border-amber-400/40 shadow-2xl p-6 sm:p-8 fade-in">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-700/70">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold mb-1">ملخص أداء التبويب الحالي</span>
+          <h2 id="summaryTitle" class="text-xl sm:text-2xl font-black text-white"></h2>
+        </div>
+        <button id="closeSummaryBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 cursor-pointer">
+          إغلاق ✕
+        </button>
+      </div>
+      <div id="summaryContent" class="mt-5"></div>
     </section>
 
     <!-- Questions Container -->
     <main id="questionsContainer" class="space-y-5"></main>
 
-    <!-- Bottom Finish Bar -->
-    <div class="mt-10 rounded-3xl bg-slateCard/90 border border-slate-800 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <h3 class="text-lg font-bold text-white">هل أتممت إجاباتك؟</h3>
-        <p class="text-slate-400 text-xs sm:text-sm mt-1">يمكنك مراجعة تقريرك التفصيلي حسب القسم أو إعادة بدء الاختبار في أي وقت.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
-        <button
-          id="bottomSummaryBtn"
-          type="button"
-          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer"
-        >
-          اعتماد وعرض النتيجة النهائية
-        </button>
-      </div>
-    </div>
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-slate-800/80 text-center text-xs sm:text-sm text-slate-400">
+      <p class="font-bold text-slate-300">بنك امتحانات النحو والصرف التفاعلي (الفعل المضارع والأسماء) — جامعة دمنهور، كلية الآداب، قسم اللغة العربية</p>
+      <p class="text-amber-300 font-extrabold mt-1">إعداد: كاتو ومصطفى الجوهري</p>
+    </footer>
   </div>
 
-  <!-- Toast / Inline Notification Banner (No alert() used anywhere) -->
-  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md">
-    <span id="toastMessage"></span>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md">
+    <span id="toastMsg"></span>
   </div>
 
   <script>
     // =========================================================================
-    // 1. بيانات الأسئلة الكاملة من ملف "النحو والصرف النظري.pdf"
+    // التبويب الأول: اختبار المقرر الشامل (PDF) — من «النحو والصرف النظري.pdf»
     // =========================================================================
-    const MCQ_QUESTIONS = [
-      {
-        id: 'mcq-1',
-        num: 1,
-        section: 'mcq',
-        topic: 'علامات الفعل والحروف',
-        question: 'إلحاق تاء التأنيث الساكنة بالحرفين (رُبَّ) و(ثُمَّ) في قول بعض العرب (رُبَّت) و(ثُمَّت) يُعدّ:',
-        options: [
-          'علامةً على أن الحرفين مبنيان على السكون',
-          'لتأنيث اللفظ فقط، وهو نادر في كلامهم',
-          'دليلًا على أنهما اسما فعل أمر',
-          'لبيان أن الفعل الماضي يقبل تاء التأنيث'
-        ],
-        correctIndex: 1,
-        explanation: 'نصّ المقرر في التمهيد على أن قول بعض العرب (رُبَّت) و(ثُمَّت) باتصال التاء الساكنة بالحرفين (رُبَّ) و(ثُمَّ) إنما هو لتأنيث اللفظ فقط، وهو نادر في كلامهم.'
-      },
-      {
-        id: 'mcq-2',
-        num: 2,
-        section: 'mcq',
-        topic: 'أقسام الفعل واسم الفعل',
-        question: 'الكلمة التي تدل على طلب الفعل بعد زمن التكلم ولا تقبل ياء المخاطبة ولا نون التوكيد تُسمَّى:',
-        options: [
-          'فعل أمر مبني على السكون',
-          'فعلًا مضارعًا مؤكدًا وجوبًا',
-          'اسم فعل أمر، نحو: (صه) و(مه)',
-          'فعلًا ماضيًا مقدرًا'
-        ],
-        correctIndex: 2,
-        explanation: 'إذا دلّت الكلمة على طلب فعل شيء بعد زمن التكلم ولم تقبل ياء المخاطبة ولا نون التوكيد سُمّيت «اسم فعل أمر»، نحو: (صه) و(مه).'
-      },
-      {
-        id: 'mcq-3',
-        num: 3,
-        section: 'mcq',
-        topic: 'مضارعة الفعل المضارع للاسم',
-        question: 'وجه شبه الفعل المضارع بالاسم الذي هو اسم الفاعل في «الجريان على نفس الحركة والسكون» يتضح في:',
-        options: [
-          'دلالة كليهما على الزمان الماضي',
-          'تشابه (يَعْلَمُ) و(عَالِمُ) في توالي الحركة والسكون',
-          'دخول لام الجحود عليهما',
-          'بنائهما على الفتح دائمًا'
-        ],
-        correctIndex: 1,
-        explanation: 'أوضح المقرر أن الفعل المضارع واسم الفاعل يتشابهان في توالي الحركة والسكون؛ فإن (يَعْلَمُ) مثل (عَالِمُ) في الحركة والسكون (حركة، حركة، سكون، حركة).'
-      },
-      {
-        id: 'mcq-4',
-        num: 4,
-        section: 'mcq',
-        topic: 'أحرف المضارعة واللهجات',
-        question: 'تُكسر أحرف المضارعة في لهجة «التلتلة» عند قبيلة:',
-        options: [
-          'تميم',
-          'قريش',
-          'هراء (كما ورد في الملف)',
-          'كنانة'
-        ],
-        correctIndex: 2,
-        explanation: 'ورد في المقرر التنبيه على لهجة «التلتلة» بقبيلة «هراء» حيث يُكسر فيها حرف المضارعة.'
-      },
-      {
-        id: 'mcq-5',
-        num: 5,
-        section: 'mcq',
-        topic: 'حذف حرف المضارعة',
-        question: 'عند حذف حرف التاء في مثل قوله تعالى: (تنزَّلُ الملائكة) — والأصل (تتنزَّلُ) — ذهب فريق من النحاة إلى أن المحذوفة هي التاء الثانية لأن:',
-        options: [
-          'الأولى زائدة على الماضي',
-          'التكرار حدث بالثانية، والأولى جاءت لمعنى (الدلالة على المضارع) فهي أولى بالبقاء',
-          'التاء الثانية علامة تأنيث أصلية',
-          'الفعل رباعي وليس خماسيًا'
-        ],
-        correctIndex: 1,
-        explanation: 'ذكر المقرر رأيين في التاء المحذوفة: فريق يرى أن الأولى حُذفت لزيادتها على الماضي، وفريق يرى أن الثانية حُذفت لأن التكرار حدث بها ولأن الأولى جاءت لمعنى (الدلالة على المضارع) فما جاء لمعنى أولى بالبقاء.'
-      },
-      {
-        id: 'mcq-6',
-        num: 6,
-        section: 'mcq',
-        topic: 'دلالة الفعل المضارع',
-        question: 'يتجرد الفعل المضارع للدلالة على «الحال وحده» إذا دخلت عليه:',
-        options: [
-          'السين أو سوف',
-          'لن',
-          'لام التوكيد، نحو: (إنّي ليحزنني...) أو (ما) النافية',
-          'إن الشرطية'
-        ],
-        correctIndex: 2,
-        explanation: 'يتجرد المضارع للحال وحده إذا دخلت عليه لام التوكيد نحو: (إنّي ليحزنني...)، أو (ما) النافية نحو: (وما تدري بأي أرض تموت...)، أو جاء معه ظرف دال على الحال.'
-      },
-      {
-        id: 'mcq-7',
-        num: 7,
-        section: 'mcq',
-        topic: 'بناء الأفعال وإعرابها',
-        question: 'الأصل في الأفعال عند جمهور النحاة هو:',
-        options: [
-          'الإعراب، والفرع البناء',
-          'البناء، والفرع الإعراب',
-          'البناء على الكسر',
-          'الإعراب بالحركات المقدرة دائمًا'
-        ],
-        correctIndex: 1,
-        explanation: 'نصّ المقرر على أن الأصل في الأفعال هو البناء، والأصل في الأسماء هو الإعراب، وهو مذهب جمهور النحاة.'
-      },
-      {
-        id: 'mcq-8',
-        num: 8,
-        section: 'mcq',
-        topic: 'بناء الفعل المضارع',
-        question: 'في مثل قوله تعالى: (لا تتبعان) و(فإما ترين من البشر)، يُعدّ الفعل المضارع في (لا تتبعان) و(فإما ترين):',
-        options: [
-          'مبنيًا على الفتح لاتصاله بنون التوكيد المباشرة',
-          'معربًا؛ لأن نون التوكيد فيه غير مباشرة',
-          'مبنيًا على السكون لاتصاله بنون النسوة',
-          'مجزومًا بحذف النون لأنه من الأفعال الخمسة'
-        ],
-        correctIndex: 1,
-        explanation: 'جاء في الملحوظة أن نون التوكيد غير المباشرة لا يُبنى معها الفعل المضارع؛ إذ يفصل بين الفعل ونون التوكيد ضمير محذوف أو ملفوظ (كألف الاثنين أو واو الجماعة أو ياء المخاطبة المحذوفة).'
-      },
-      {
-        id: 'mcq-9',
-        num: 9,
-        section: 'mcq',
-        topic: 'نون التوكيد والوقف',
-        question: 'ورود (لنسفعًا) و(ليكونًا) في رسم المصحف بالألف بدلًا من النون الساكنة في بعض المواضع يُعزى إلى:',
-        options: [
-          'إعمال نون التوكيد الخفيفة عمل الثقيلة',
-          'مراعاة الوقف',
-          'قلب نون النسوة ألفًا',
-          'حذف حرف العلة لالتقاء الساكنين'
-        ],
-        correctIndex: 1,
-        explanation: 'نبه المقرر إلى أن مجيء (لنسفعًا) و(ليكونًا) ونحوها بالألف إنما هو مراعاة للوقف؛ لأن الوقف على النون الخفيفة المفتوح ما قبلها يكون بالألف.'
-      },
-      {
-        id: 'mcq-10',
-        num: 10,
-        section: 'mcq',
-        topic: 'توكيد الأفعال بالنون',
-        question: 'يُمتنع توكيد الفعل المضارع بالنون إذا:',
-        options: [
-          'وقع في جواب قسم مثبت متصل باللام دالّ على الاستقبال',
-          'وقع بعد (إمّا) الشرطية',
-          'وقع بعد طلب محض',
-          'كان منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام'
-        ],
-        correctIndex: 3,
-        explanation: 'يمتنع توكيد الفعل المضارع إذا فقد شرطًا أو أكثر من شروط الوجوب الأربعة، ومن ذلك: أن يكون منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام.'
-      },
-      {
-        id: 'mcq-11',
-        num: 11,
-        section: 'mcq',
-        topic: 'حالات التوكيد الجائز',
-        question: 'يُعدّ توكيد الفعل المضارع بالنون «قليلًا» إذا وقع بعد:',
-        options: [
-          'الاستفهام',
-          'لا الناهية',
-          'لا النافية؛ لأنها تشبه لا الناهية في صورتها (لفظها)',
-          'لام الأمر'
-        ],
-        correctIndex: 2,
-        explanation: 'ذكر المقرر أن التوكيد الجائز يقلّ بعد (لا) النافية؛ لأنها تشبه (لا) الناهية في صورتها أي لفظها، نحو: (واتقوا فتنة لا تصيبن الذين ظلموا منكم خاصة).'
-      },
-      {
-        id: 'mcq-12',
-        num: 12,
-        section: 'mcq',
-        topic: 'توكيد المضارع المسند لألف الاثنين',
-        question: 'عند توكيد الفعل المضارع المسند إلى «ألف الإثنين» بالنون الثقيلة (مثل: يفتحان + أنَّ):',
-        options: [
-          'تُحذف ألف الإثنين لالتقاء الساكنين',
-          'يُؤكَّد بالنون الخفيفة جوازًا',
-          'تُحذف نون الرفع لكراهة توالي الأمثال، وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة',
-          'يُبنى الفعل على السكون'
-        ],
-        correctIndex: 2,
-        explanation: 'يُؤكَّد المسند لألف الإثنين بالنون الثقيلة فقط، فتُحذف نون الرفع لكراهة توالي الأمثال، وتبقى الألف وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة.'
-      },
-      {
-        id: 'mcq-13',
-        num: 13,
-        section: 'mcq',
-        topic: 'توكيد المعتل بالواو أو الياء',
-        question: 'عند توكيد الفعل المعتل الآخر بالواو أو الياء (مثل: يدعو، يقضي) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
-        options: [
-          'تبقى واو الجماعة أو ياء المخاطبة وتُحذف نون التوكيد',
-          'تُحذف واو الجماعة وتبقى الضمة دليلًا عليها، وتُحذف الياء وتبقى الكسرة دليلًا عليها',
-          'تُقلب الواو والياء ألفًا',
-          'يُؤكَّد بالنون الخفيفة وجوبًا'
-        ],
-        correctIndex: 1,
-        explanation: 'تُحذف نون الرفع لتوالي الأمثال، ثم يلتقي ساكنان (واو الجماعة أو ياء المخاطبة مع نون التوكيد)، فتُحذف الواو وتبقى الضمة دليلًا عليها، وتُحذف الياء وتبقى الكسرة دليلًا عليها.'
-      },
-      {
-        id: 'mcq-14',
-        num: 14,
-        section: 'mcq',
-        topic: 'توكيد المعتل بالألف',
-        question: 'عند توكيد الفعل المعتل الآخر بالألف (مثل: يسعى) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
-        options: [
-          'تُحذف الواو والياء نهائيًا ولا يبقى لهما أثر',
-          'لا تُحذف الواو بل تُحرَّك بالضم لمجانسته، ولا تُحذف الياء بل تُحرَّك بالكسر لمجانسته',
-          'تُقلب الألف واوًا في جميع الحالات',
-          'يمتنع توكيده مطلقًا'
-        ],
-        correctIndex: 1,
-        explanation: 'في نحو (يسعون) و(تسعين) عند التوكيد: تُحذف نون الرفع لتوالي الأمثال، فلا تُحذف الواو بل تُحرَّك بالضم لأن الضم من جنس الواو، ولا تُحذف الياء بل تُحرَّك بالكسر لأن الكسر من جنس الياء.'
-      },
-      {
-        id: 'mcq-15',
-        num: 15,
-        section: 'mcq',
-        topic: 'ملاحيظ النون الخفيفة',
-        question: 'إذا جاء بعد الفعل المضارع المؤكد بنون التوكيد الخفيفة كلمة تبدأ بحرف ساكن (نحو: اضربَنْ الرَّجل):',
-        options: [
-          'تبقى النون الخفيفة ساكنة وتُحرك الكلمة التالية بالكسر',
-          'يجب حذف النون لالتقاء الساكنين ويبقى ما قبلها مفتوحًا دليلًا عليها',
-          'تُقلب النون واوًا',
-          'يجب توكيده بالثقيلة بدلًا من الخفيفة'
-        ],
-        correctIndex: 1,
-        explanation: 'إذا ولي النون الخفيفة حرف ساكن وجب حذف النون لالتقاء الساكنين ويبقى ما قبلها مفتوحًا دليلًا عليها، نحو: (اضربَنْ الرَّجل -> اضربَ الرَّجل).'
-      },
-      {
-        id: 'mcq-16',
-        num: 16,
-        section: 'mcq',
-        topic: 'الوقف على النون الخفيفة',
-        question: 'إذا وقفنا على الفعل المؤكد بنون التوكيد الخفيفة وكان ما قبلها مفتوحًا، فإن النون:',
-        options: [
-          'تُحذف وتبقى الفتحة',
-          'تُقلب ألفًا',
-          'تُقلب ياءً',
-          'تُشدد'
-        ],
-        correctIndex: 1,
-        explanation: 'نصّ المقرر على أنه عند الوقف على الفعل المؤكد بالنون الخفيفة: إن كان ما قبلها مفتوحًا تُقلب النون ألفًا، وإن كان مضمومًا أو مكسورًا تُحذف النون وتُرد الواو أو الياء المحذوفتان.'
-      },
-      {
-        id: 'mcq-17',
-        num: 17,
-        section: 'mcq',
-        topic: 'أن المخففة من الثقيلة',
-        question: 'في نموذج إعراب «ظننت أن ينجح المقصر» حيث (أن) مخففة من الثقيلة:',
-        options: [
-          '(أن) ناصبة للفعل المضارع، و(ينجح) منصوب',
-          'اسمها ضمير محذوف تقديره (أنه) في محل نصب، و(ينجح) مضارع مرفوع، والجملة الفعلية في محل رفع خبرها',
-          '(أن) حرف جر، و(ينجح) مجرور لفظًا',
-          'اسمها ظاهر وهو (المقصر)'
-        ],
-        correctIndex: 1,
-        explanation: 'في نموذج الإعراب المقرر: (أن) مخففة من الثقيلة واسمها ضمير محذوف تقديره (أنه) في محل نصب، و(ينجح) فعل مضارع مرفوع لتجرده من الناصب والجازم، والجملة الفعلية في محل رفع خبر (أن) المخففة.'
-      },
-      {
-        id: 'mcq-18',
-        num: 18,
-        section: 'mcq',
-        topic: 'إظهار أن وإضمارها',
-        question: 'يجب إظهار (أن) الناصبة إذا:',
-        options: [
-          'وقعت بعد لام الجحود',
-          'وقعت بعد فاء السببية',
-          'وقعت بين لام الجر ولا النافية، نحو: (لئلا يعلم أهل الكتاب...)',
-          'وقعت بعد (حتى) الدالة على الاستقبال'
-        ],
-        correctIndex: 2,
-        explanation: 'يجب إظهار (أن) الناصبة إذا وقعت بين لام الجر و(لا) النافية، نحو قوله تعالى: (لئلا يعلم أهل الكتاب...).'
-      },
-      {
-        id: 'mcq-19',
-        num: 19,
-        section: 'mcq',
-        topic: 'أوجه الفعل بعد الواو المسبوقة بنفي أو طلب',
-        question: 'في قولنا: «لا تأكل السمك وتشرب اللبن»، يجوز في (تشرب) ثلاثة أوجه إعرابية، من بينها:',
-        options: [
-          'الجزم فقط؛ لأنه جواب شرط',
-          'النصب بـ(أن) مضمرة وجوبًا على أنه واو المعية، أو الجزم بالعطف، أو الرفع على الاستئناف',
-          'البناء على الفتح',
-          'الجزم بحذف حرف العلة'
-        ],
-        correctIndex: 1,
-        explanation: 'في قولنا: (لا تأكل السمك وتشرب اللبن) تجوز ثلاثة أوجه: النصب بـ(أن) مضمرة وجوبًا على واو المعية، أو الجزم بالعطف على المجزوم، أو الرفع على الاستئناف.'
-      },
-      {
-        id: 'mcq-20',
-        num: 20,
-        section: 'mcq',
-        topic: 'حذف فاء السببية',
-        question: 'إذا حُذفت فاء السببية المسبوقة بـ«النفي»:',
-        options: [
-          'يُجزم الفعل المضارع وجوبًا',
-          'يُنصب الفعل المضارع بـ(أن) مضمرة جوازًا',
-          'لا يجوز حذف الفاء وجزم الفعل إذا كان مسبوقًا بالنفي',
-          'يُبنى على السكون'
-        ],
-        correctIndex: 2,
-        explanation: 'من الملاحيظ المقررة على فاء السببية أنه لا يجوز حذف الفاء وجزم الفعل إذا كان مسبوقًا بالنفي (بخلاف الطلب المحض وغير المحض).'
-      },
-      {
-        id: 'mcq-21',
-        num: 21,
-        section: 'mcq',
-        topic: 'نصب المضارع بإذن',
-        question: 'يشترط لنصب الفعل المضارع بـ(إذن) ثلاثة شروط، منها:',
-        options: [
-          'أن يكون الفعل دالًّا على الماضي',
-          'أن تكون متأخرة عن الفعل',
-          'أن تكون مصدرة (في أول جملتها)، متصلة بالفعل غير منفصلة عنه، والفعل دالّ على المستقبل',
-          'أن تُسبق بحرف جر'
-        ],
-        correctIndex: 2,
-        explanation: 'شروط إعمال (إذن) في النصب ثلاثة: أن يكون الفعل دالًّا على المستقبل، وأن تكون مصدرة في أول جملتها، وأن تكون متصلة بالفعل غير منفصلة عنه.'
-      },
-      {
-        id: 'mcq-22',
-        num: 22,
-        section: 'mcq',
-        topic: 'لام الأمر وحكم تسكينها',
-        question: 'تُسكَّن لام الأمر أحيانًا للتخفيف إذا سُبقت بحروف العطف (الواو، الفاء، ثم)، وحكم هذا التسكين في الملف أنه:',
-        options: [
-          'واجب لا يجوز كسرها',
-          'جائز لا واجب، والتسكين هو الأشهر',
-          'ممتنع في القرآن الكريم',
-          'خاص بالفعل الماضي'
-        ],
-        correctIndex: 1,
-        explanation: 'أوضح المقرر أن تسكين لام الأمر بعد الواو والفاء وثم جائز لا واجب لكنه الأشهر، مستدلًا بقراءة كسر اللام في قوله تعالى: (وليخش... فليتقوا... وليقولوا...).'
-      },
-      {
-        id: 'mcq-23',
-        num: 23,
-        section: 'mcq',
-        topic: 'الفرق بين لم ولما',
-        question: 'الفرق بين (لم) و(لما) في قلب معنى المضارع إلى الماضي هو أن (لما):',
-        options: [
-          'تنفي الفعل ولا تتوقع حدوثه',
-          'فيها توقع حدوث الفعل، بخلاف (لم) فليس فيها ذلك',
-          'تنصب الفعل المضارع بعد قلب زمنه',
-          'لا تدخل إلا على الأفعال الخمسة'
-        ],
-        correctIndex: 1,
-        explanation: 'تقلب (لم) و(لما) معنى المضارع إلى الماضي، وتتميز (لما) بأن فيها توقع حدوث الفعل، أما (لم) فليس فيها ذلك.'
-      },
-      {
-        id: 'mcq-24',
-        num: 24,
-        section: 'mcq',
-        topic: 'نوع جملتي الشرط والجواب',
-        question: 'من الصور التي زادها الدكتور في أنواع جملتي الشرط والجواب (بعد الأربع المشهورة عند النحاة):',
-        options: [
-          'أن تكون الجملتان فعليتين فعلهما مضارع',
-          'أن تكون الجملتان فعليتين فعلهما ماضٍ',
-          'أن تكون الأولى فعلية فعلها مضارع والثانية اسمية مقترنة بالفاء (أو غيرها من الصور الأربع المضافة)',
-          'أن تكون الأولى اسمية والثانية فعلية بلا فاء'
-        ],
-        correctIndex: 2,
-        explanation: 'ذكر المقرر ثماني صور لجملتي الشرط والجواب: أربع ذكرها النحاة، وأربع زادها الدكتور بالاستقراء، ومنها كون الأولى فعلية مضارعية والثانية اسمية مقترنة بالفاء (نحو: أيا ما تدعوا فله الأسماء الحسنى).'
-      },
-      {
-        id: 'mcq-25',
-        num: 25,
-        section: 'mcq',
-        topic: 'المضارع المقترن بالواو أو الفاء بين الشرط والجواب',
-        question: 'إذا جاء الفعل المضارع مقرونًا بالواو أو الفاء «بين الشرط وجوابه» (نحو: ومن يقترب منا ويخضع نؤوه):',
-        options: [
-          'يجوز فيه ثلاثة أوجه: الجزم والنصب والرفع',
-          'يجوز فيه وجهان فقط: الجزم (عطفًا على فعل الشرط) والنصب بـ(أن) مضمرة وجوبًا',
-          'يجب نصبه فقط',
-          'يجب رفعه فقط'
-        ],
-        correctIndex: 1,
-        explanation: 'إذا جاء الفعل المضارع مقرونًا بالواو أو الفاء بين الشرط وجوابه جاز فيه وجهان فقط: الجزم عطفًا على فعل الشرط، والنصب بـ(أن) مضمرة وجوبًا.'
-      },
-      {
-        id: 'mcq-26',
-        num: 26,
-        section: 'mcq',
-        topic: 'اجتماع الشرط والقسم',
-        question: 'إذا اجتمع «شرط» و«قسم» ولم يتقدمهما ما يحتاج إلى خبر، فإن الجواب يكون:',
-        options: [
-          'للمتأخر منهما دائمًا',
-          'للمتقدم منهما ويُحذف جواب المتأخر',
-          'لهما معًا وجوبًا',
-          'محذوفًا فيهما معًا'
-        ],
-        correctIndex: 1,
-        explanation: 'عند اجتماع شرط وقسم ولم يتقدمهما ما يحتاج إلى خبر يكون الجواب للمتقدم منهما ويُحذف جواب المتأخر.'
-      },
-      {
-        id: 'mcq-27',
-        num: 27,
-        section: 'mcq',
-        topic: 'الصحيح وشبه الصحيح',
-        question: 'أيٌّ من الكلمات الآتية يُعدّ من الأسماء «المنزَّلة منزلة الصحيح» (أو شبه الصحيح)؟',
-        options: [
-          'عصا وفتى',
-          'القاضي والساعي',
-          'دلو وظبي',
-          'إنشاء وخضراء'
-        ],
-        correctIndex: 2,
-        explanation: 'الاسم المنزّل منزلة الصحيح (أو شبه الصحيح) هو ما كان آخره واوًا أو ياءً ساكنًا ما قبله ويقبل الحركات والتنوين، نحو: (دلو) و(ظبي).'
-      },
-      {
-        id: 'mcq-28',
-        num: 28,
-        section: 'mcq',
-        topic: 'تثنية الاسم المقصور',
-        question: 'عند تثنية الاسم المقصور الذي ألفه رابعة فأكثر (نحو: مستشفى، مسعى):',
-        options: [
-          'تُحذف الألف مطلقًا',
-          'تُقلب الألف ياءً عند التثنية مهما كان أصلها',
-          'تُقلب واوًا إذا كان أصلها واوًا',
-          'يبقى على حاله دون تغيير'
-        ],
-        correctIndex: 1,
-        explanation: 'إذا كانت ألف المقصور رابعة فأكثر فإنها تُقلب ياءً عند التثنية مهما كان أصلها، نحو: (مسعى -> مسعيان/مسعيين) و(مستشفى -> مستشفيان/مستشفيين).'
-      },
-      {
-        id: 'mcq-29',
-        num: 29,
-        section: 'mcq',
-        topic: 'جمع المذكر السالم للمقصور',
-        question: 'عند جمع الاسم المقصور جمع مذكر سالمًا (نحو: المصطفى، الأعلى):',
-        options: [
-          'تُحذف ألفه ويبقى ما قبل الواو أو الياء مفتوحًا (المصطفَون / المصطفَين)',
-          'تُحذف ألفه ويُضم ما قبل الواو ويُكسر ما قبل الياء',
-          'تُقلب ألفه واوًا في جميع الأحوال',
-          'لا يُجمع جمع مذكر سالمًا مطلقًا'
-        ],
-        correctIndex: 0,
-        explanation: 'يُجمع الاسم المقصور جمع مذكر سالمًا بزيادة (ون) أو (ين) مع حذف ألفه وترك ما قبل الواو أو الياء مفتوحًا، نحو: (المصطفَون / المصطفَين) و(الأعلَون).'
-      },
-      {
-        id: 'mcq-30',
-        num: 30,
-        section: 'mcq',
-        topic: 'المذكر والمؤنث',
-        question: 'الاسم الموصوف بأنه «مؤنث لفظي فقط» (مثل: طلحة، حمزة، زكرياء) هو:',
-        options: [
-          'ما خلا لفظه من علامة التأنيث ودلّ على مؤنث',
-          'ما في لفظه علامة تأنيث ويدل على مؤنث',
-          'ما في لفظه علامة من علامات التأنيث ولكنه يدل على مذكر',
-          'ما لا يلد ولا يبيض مطلقًا'
-        ],
-        correctIndex: 2,
-        explanation: 'المؤنث اللفظي فقط هو ما كان في لفظه علامة من علامات التأنيث ولكنه يدل على مذكر، نحو: (طلحة) و(حمزة) و(بشرى — علم لمذكر) و(زكرياء).'
-      }
-    ];
-
-    const TF_QUESTIONS = [
-      {
-        id: 'tf-1',
-        num: 1,
-        section: 'tf',
-        topic: 'بناء الأفعال',
-        question: 'يُبنى الفعل على الكسر في بعض الحالات، كالفعل الماضي المتصل بتاء الفاعل المكسورة.',
-        correctAnswer: false,
-        explanation: 'العبارة خاطئة؛ فالفعل لا يُبنى على الكسر مطلقًا، والكسرة في نحو (جلستِ) هي حركة تاء الفاعل المتحركة، بينما الفعل الماضي مبني على السكون لاتصاله بتاء الفاعل.'
-      },
-      {
-        id: 'tf-2',
-        num: 2,
-        section: 'tf',
-        topic: 'الفرق بين واو الجماعة ونون النسوة',
-        question: 'يختلف وزن (يدعون) المسند إلى واو الجماعة عن وزن (يدعون) المسند إلى نون النسوة؛ فالأول على وزن (يَفْعُونَ) والثاني على وزن (يَفْعَلْنَ).',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فـ(يدعون) مع واو الجماعة على وزن (يَفْعُونَ) بحذف لام الكلمة، و(يدعون) مع نون النسوة على وزن (يَفْعَلْنَ).'
-      },
-      {
-        id: 'tf-3',
-        num: 3,
-        section: 'tf',
-        topic: 'همزة الاسم الممدود',
-        question: 'في إعراب الاسم الممدود، تُعدّ همزة (خضراء) و(صحراء) منقلبة عن واو، وتُقلب واوًا في التثنية والجمع.',
-        correctAnswer: false,
-        explanation: 'العبارة خاطئة؛ فهمزة (خضراء) و(صحراء) زائدة للتأنيث وليست منقلبة عن واو، وإن كان حكمها عند التثنية والجمع وجوب قلبها واوًا.'
-      },
-      {
-        id: 'tf-4',
-        num: 4,
-        section: 'tf',
-        topic: 'الاسم المقصور وشروطه',
-        question: 'الكلمات (أنا، يا، دعا، أبا في «رأيت أبا بكر») ليست من الاسم المقصور؛ لاختلاف شروط الاسم المقصور فيها.',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فـ(أنا) اسم مبني، و(دعا) فعل، و(يا) حرف، و(أبا) ألفه ليست لازمة، والاسم المقصور اسم معرب آخره ألف لازمة.'
-      },
-      {
-        id: 'tf-5',
-        num: 5,
-        section: 'tf',
-        topic: 'الاسم المنقوص',
-        question: 'الكلمات (قاضٍ، ساعٍ) ليست من الأسماء المنقوصة؛ لأن الياء محذوفة من آخرها لفظًا.',
-        correctAnswer: false,
-        explanation: 'العبارة خاطئة؛ فـ(قاضٍ) و(ساعٍ) اسمان منقوصان، وحُذفت الياء وجاء التنوين لعلة صرفية.'
-      },
-      {
-        id: 'tf-6',
-        num: 6,
-        section: 'tf',
-        topic: 'شذوذ تثنية المقصور',
-        question: 'شذّ في تثنية (رضا): (رضيان) بالياء، مع أن أصل الألف فيه واو.',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فقد نُصّ في الملاحيظ على أنه شذّ في تثنية (رضا): (رضيان) بالياء مع أن أصل الألف فيه واو.'
-      },
-      {
-        id: 'tf-7',
-        num: 7,
-        section: 'tf',
-        topic: 'التغيير المقدر في جمع التكسير',
-        question: 'جمع التكسير قد يكون تغييره «مقدرًا» عندما يتحد لفظ المفرد والجمع في الصورة، نحو كلمة (فلك) التي تأتي للمفرد والجمع بلفظ واحد.',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فالتغيير المقدر يكون عندما يتحد لفظ المفرد والجمع في الصورة، نحو: (فُلك) للمفرد والجمع بلفظ واحد.'
-      },
-      {
-        id: 'tf-8',
-        num: 8,
-        section: 'tf',
-        topic: 'أوزان جموع القلة',
-        question: 'أوزان جمع التكسير تنقسم إلى أوزان قلة (من 3 إلى 10) وأوزان كثرة (فوق 10)، ومن أوزان القلة: (أَفْعُل، أفعال، أفعلة، فِعْلَة).',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فجموع القلة تدل على جمع من الثلاثة إلى العشرة وأوزانها الأربعة هي: (أَفْعُل، أفعال، أفعلة، فِعْلَة).'
-      },
-      {
-        id: 'tf-9',
-        num: 9,
-        section: 'tf',
-        topic: 'الأصل والفرع في التذكير والتأنيث',
-        question: 'يُعدّ المؤنث هو الأصل عند النحاة، والمذكر هو الفرع؛ لأن المؤنث لا يحتاج إلى علامة.',
-        correctAnswer: false,
-        explanation: 'العبارة خاطئة؛ فالمذكر هو الأصل لأنه لا يحتاج إلى علامة للدلالة على تذكيره، والمؤنث فرع لاحتياجه إلى علامة للدلالة على تأنيثه.'
-      },
-      {
-        id: 'tf-10',
-        num: 10,
-        section: 'tf',
-        topic: 'معرفة المؤنث المعنوي',
-        question: 'يُعرف المؤنث المعنوي أنه مؤنث من خلال الضمير العائد عليه، أو اسم الإشارة المشار به إليه، أو الاسم الموصول الآتي بعده.',
-        correctAnswer: true,
-        explanation: 'العبارة صحيحة؛ فقد نصّ المقرر على أن المؤنث المعنوي يُعرف بعودة الضمير مؤنثًا، أو اسم الإشارة، أو الاسم الموصول الآتي بعده.'
-      }
-    ];
-
-    const ESSAY_QUESTION = {
-      id: 'essay-1',
-      num: 1,
-      section: 'essay',
-      topic: 'اقتران جواب الشرط بالفاء وأحكام المضارع المقترن بالواو أو الفاء',
-      prompt: 'تناول بالشرح والتحليل الدقيق مسألة «اقتران جواب الشرط بالفاء» وما يرتبط بها من أحكام دقيقة وردت في المقرر، وذلك من خلال بيان:\n1. المواضع التي يجب فيها اقتران جواب الشرط بالفاء (مع التمثيل لكل موضع).\n2. حكم إقامة (إذا الفجائية) مقام الفاء في الجملة الاسمية، وحكم حذف الفاء الواقعة في جواب الشرط مع التمثيل.\n3. الفارق الإعرابي للفعل المضارع المقرون بالواو أو الفاء في حالتين: بعد جواب الشرط مقابل بين الشرط وجوابه.',
-      modelAnswer: [
+    const PDF_QUIZ = {
+      id: 'pdfQuiz',
+      title: 'اختبار المقرر الشامل (PDF)',
+      badgeText: 'اختبار المقرر الشامل (PDF)',
+      meta: 'اختبار شامل ودقيق مستخرج من ملف «النحو والصرف النظري.pdf» في علامات الأفعال، المضارع وحروفه، البناء والتوكيد، النصب والجزم والشرط، والمقصور والمنقوص والممدود والمثنى والجموع والمذكر والمؤنث.',
+      mcq: [
         {
-          title: 'أولًا: مواضع وجوب اقتران جواب الشرط بالفاء',
-          text: 'تُجمع في البيت: (اسمية، طلبية، وبجامد / وبما ولن وقد وبالتسويف): (1) الجملة الاسمية مثبتة أو منفية، نحو: (فالنار مثوى لهم) و(فما له من مكرم). (2) الجملة الطلبية الفعلية (أمر، نهي، استفهام)، نحو: (فاحكم بينهم) و(فلا تبغوا) و(فهل تشكره). (3) الجملة الفعلية المبدوءة بفعل جامد كـ(عسى، نعم، ليس)، نحو: (فعسى أن تكرهوا) و(فنِعِمَّا هي) و(فليس بمعجز). (4) الجملة الفعلية المنفية بـ(ما)، نحو: (فما أرسلناك عليهم حفيظا). (5) الجملة الفعلية المنفية بـ(لن)، نحو: (فلن تجد له سبيلا). (6) الجملة الفعلية المبدوءة بـ(قد)، نحو: (فقد أطاع الله). (7) الجملة الفعلية المبدوءة بالتنفيس (السين أو سوف)، نحو: (فسوف يغنيكم الله) و(فسيعلمون).'
+          id: 'pdf-q1', num: 1, topic: 'علامات الفعل',
+          question: 'إلحاق تاء التأنيث الساكنة بالحرفين (رُبَّ) و(ثُمَّ) في قول بعض العرب (رُبَّت) و(ثُمَّت) يُعدّ:',
+          options: ['علامةً على أن الحرفين مبنيان على السكون', 'لتأنيث اللفظ فقط، وهو نادر في كلامهم', 'دليلًا على أنهما اسما فعل أمر', 'لبيان أن الفعل الماضي يقبل تاء التأنيث'],
+          correct: 1,
+          explanation: 'ورد في المقرر أن اتصال التاء الساكنة بالحرفين «رُبَّ» و«ثُمَّ» في قول بعض العرب (رُبَّت، ثُمَّت) لتأنيث اللفظ فقط، وهو نادر في كلامهم.'
         },
         {
-          title: 'ثانيًا: إقامة (إذا الفجائية) مقام الفاء وحذف الفاء',
-          text: 'إذا كان جواب الشرط جملة اسمية وجب اقترانها بالفاء، ويجوز إقامة (إذا) الفجائية مقام الفاء، نحو قوله تعالى: (وإن تصبهم سيئة بما قدمت أيديهم إذا هم يقنطون). كما قد تُحذف الفاء الواقعة في جواب الشرط في بعض المواضع/الشواهد، نحو: (وإن أطعتموهم إنكم لمشركون) و(من يفعل الحسنات الله يشكرها).'
+          id: 'pdf-q2', num: 2, topic: 'أقسام الفعل',
+          question: 'الكلمة التي تدل على طلب الفعل بعد زمن التكلم ولا تقبل ياء المخاطبة ولا نون التوكيد تُسمَّى:',
+          options: ['فعل أمر مبني على السكون', 'فعلًا مضارعًا مؤكدًا وجوبًا', 'اسم فعل أمر، نحو: (صه) و(مه)', 'فعلًا ماضيًا مقدرًا'],
+          correct: 2,
+          explanation: 'إذا دلّت الكلمة على طلب فعل بعد زمن التكلم ولم تقبل ياء المخاطبة ولا نون التوكيد سُمّيت «اسم فعل أمر»، نحو: صه ومه.'
         },
         {
-          title: 'ثالثًا: الفارق الإعرابي للفعل المضارع المقرون بالواو أو الفاء',
-          text: '• بعد جواب الشرط: يجوز فيه ثلاثة أوجه: الجزم عطفًا على المجزوم في جواب الشرط، والنصب بـ(أن) مضمرة وجوبًا، والرفع على الاستئناف، نحو قوله تعالى: (فيغفر لمن يشاء).\n• بين الشرط وجوابه: يجوز فيه وجهان فقط: الجزم عطفًا على فعل الشرط، والنصب بـ(أن) مضمرة وجوبًا، نحو: (ومن يقترب منا ويخضع نؤوه) حيث يجوز في (يخضع) النصب بـ(أن) مضمرة وجوبًا أو الجزم عطفًا على (يقترب).'
+          id: 'pdf-q3', num: 3, topic: 'تسمية الفعل المضارع',
+          question: 'وجه شبه الفعل المضارع بالاسم الذي هو اسم الفاعل في «الجريان على نفس الحركة والسكون» يتضح في:',
+          options: ['دلالة كليهما على الزمان الماضي', 'تشابه (يَعْلَمُ) و(عَالِمُ) في توالي الحركة والسكون', 'دخول لام الجحود عليهما', 'بنائهما على الفتح دائمًا'],
+          correct: 1,
+          explanation: 'يشترك المضارع واسم الفاعل في توالي الحركات والسكنات، مثل: يَعْلَمُ وعَالِمُ.'
+        },
+        {
+          id: 'pdf-q4', num: 4, topic: 'حركة أحرف المضارعة',
+          question: 'تُكسر أحرف المضارعة في لهجة «التلتلة» عند قبيلة:',
+          options: ['تميم', 'قريش', 'هراء (كما ورد في المقرر)', 'كنانة'],
+          correct: 2,
+          explanation: 'نبه المقرر على لهجة «التلتلة» عند قبيلة «هراء» التي يُكسر فيها حرف المضارعة.'
+        },
+        {
+          id: 'pdf-q5', num: 5, topic: 'حذف حرف المضارعة',
+          question: 'عند حذف حرف التاء في مثل قوله تعالى: (تنزَّلُ الملائكة) — والأصل (تتنزَّلُ) — ذهب فريق من النحاة إلى أن المحذوفة هي التاء الثانية لأن:',
+          options: ['الأولى زائدة على الماضي', 'التكرار حدث بالثانية، والأولى جاءت لمعنى (الدلالة على المضارع) فهي أولى بالبقاء', 'التاء الثانية علامة تأنيث أصلية', 'الفعل رباعي وليس خماسيًا'],
+          correct: 1,
+          explanation: 'يرى هذا الفريق أن التاء الثانية هي المحذوفة؛ لأن التكرار وقع بها ولأن الأولى جاءت لمعنى الدلالة على المضارع فكانت أولى بالبقاء.'
+        },
+        {
+          id: 'pdf-q6', num: 6, topic: 'دلالة الفعل المضارع',
+          question: 'يتجرد الفعل المضارع للدلالة على «الحال وحده» إذا دخلت عليه:',
+          options: ['السين أو سوف', 'لن', 'لام التوكيد، نحو: (إنّي ليحزنني...) أو (ما) النافية', 'إن الشرطية'],
+          correct: 2,
+          explanation: 'يتجرد المضارع للحال وحده بدخول لام التوكيد، أو (ما) النافية، أو الظروف الدالة على الحال.'
+        },
+        {
+          id: 'pdf-q7', num: 7, topic: 'بناء الأفعال',
+          question: 'الأصل في الأفعال عند جمهور النحاة هو:',
+          options: ['الإعراب، والفرع البناء', 'البناء، والفرع الإعراب', 'البناء على الكسر', 'الإعراب بالحركات المقدرة دائمًا'],
+          correct: 1,
+          explanation: 'عند جمهور النحاة: الأصل في الأفعال البناء، والأصل في الأسماء الإعراب.'
+        },
+        {
+          id: 'pdf-q8', num: 8, topic: 'نون التوكيد غير المباشرة',
+          question: 'في قوله تعالى: (فلا تذهب نفسك عليهم حسرات) / (لا تتبعان) / (فإما ترين من البشر)، يُعدّ الفعل المضارع في (لا تتبعان) و(فإما ترين):',
+          options: ['مبنيًا على الفتح لاتصاله بنون التوكيد المباشرة', 'معربًا؛ لأن نون التوكيد فيه غير مباشرة', 'مبنيًا على السكون لاتصاله بنون النسوة', 'مجزومًا بحذف النون لأنه من الأفعال الخمسة'],
+          correct: 1,
+          explanation: 'نون التوكيد غير المباشرة لا يُبنى معها الفعل المضارع بل يبقى معربًا؛ لوجود فاصل (ألف الاثنين أو واو الجماعة أو ياء المخاطبة).'
+        },
+        {
+          id: 'pdf-q9', num: 9, topic: 'مراعاة الوقف',
+          question: 'ورود (لنسفعًا) و(ليكونًا) في رسم المصحف بالألف بدلًا من النون الساكنة في بعض المواضع يُعزى إلى:',
+          options: ['إعمال نون التوكيد الخفيفة عمل الثقيلة', 'مراعاة الوقف', 'قلب نون النسوة ألفًا', 'حذف حرف العلة لالتقاء الساكنين'],
+          correct: 1,
+          explanation: 'رُسمت (لنسفعًا) و(ليكونًا) و(إذاً) بالألف مراعاةً للوقف؛ لأن الوقف عليها يكون بالألف.'
+        },
+        {
+          id: 'pdf-q10', num: 10, topic: 'امتناع التوكيد',
+          question: 'يُمتنع توكيد الفعل المضارع بالنون إذا:',
+          options: ['وقع في جواب قسم مثبت متصل باللام دالّ على الاستقبال', 'وقع بعد (إمّا) الشرطية', 'وقع بعد طلب محض', 'كان منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام'],
+          correct: 3,
+          explanation: 'يُمتنع التوكيد إذا فُقد شرط أو أكثر من شروط التوكيد الواجب، كأن يكون منفيًا أو دالًّا على الحال أو مفصولًا عن اللام.'
+        },
+        {
+          id: 'pdf-q11', num: 11, topic: 'التوكيد الجائز',
+          question: 'يُعدّ توكيد الفعل المضارع بالنون «قليلًا» إذا وقع بعد:',
+          options: ['الاستفهام', 'لا الناهية', 'لا النافية؛ لأنها تشبه لا الناهية في صورتها (لفظها)', 'لام الأمر'],
+          correct: 2,
+          explanation: 'يقل توكيد المضارع بعد (لا) النافية؛ لأنها تشبه (لا) الناهية في صورتها اللفظية.'
+        },
+        {
+          id: 'pdf-q12', num: 12, topic: 'توكيد المسند لألف الاثنين',
+          question: 'عند توكيد الفعل المضارع المسند إلى «ألف الإثنين» بالنون الثقيلة (مثل: يفتحان + أنَّ):',
+          options: ['تُحذف ألف الإثنين لالتقاء الساكنين', 'يُؤكَّد بالنون الخفيفة جوازًا', 'تُحذف نون الرفع لكراهة توالي الأمثال، وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة', 'يُبنى الفعل على السكون'],
+          correct: 2,
+          explanation: 'يُؤكد المسند لألف الاثنين بالنون الثقيلة فقط، وتُحذف نون الرفع لكراهة توالي الأمثال، وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة.'
+        },
+        {
+          id: 'pdf-q13', num: 13, topic: 'توكيد المعتل بالواو والياء',
+          question: 'عند توكيد الفعل المعتل الآخر بالواو أو الياء (مثل: يدعو، يقضي) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
+          options: ['تبقى واو الجماعة أو ياء المخاطبة وتُحذف نون التوكيد', 'تُحذف واو الجماعة وتبقى الضمة دليلًا عليها، وتُحذف الياء وتبقى الكسرة دليلًا عليها', 'تُقلب الواو والياء ألفًا', 'يُؤكَّد بالنون الخفيفة وجوبًا'],
+          correct: 1,
+          explanation: 'تُحذف نون الرفع لتوالي الأمثال، ثم تُحذف واو الجماعة وتبقى الضمة دليلًا عليها، وتُحذف ياء المخاطبة وتبقى الكسرة دليلًا عليها.'
+        },
+        {
+          id: 'pdf-q14', num: 14, topic: 'توكيد المعتل بالألف',
+          question: 'عند توكيد الفعل المعتل الآخر بالألف (مثل: يسعى) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
+          options: ['تُحذف الواو والياء نهائيًا ولا يبقى لهما أثر', 'لا تُحذف الواو بل تُحرَّك بالضم لمجانسته، ولا تُحذف الياء بل تُحرَّك بالكسر لمجانسته', 'تُقلب الألف واوًا في جميع الحالات', 'يمتنع توكيده مطلقًا'],
+          correct: 1,
+          explanation: 'في مثل (يسعى) مع واو الجماعة أو ياء المخاطبة: تُحذف نون الرفع، ولا تُحذف الواو بل تُحرّك بالضم لمجانسته، ولا تُحذف الياء بل تُحرّك بالكسر لمجانسته.'
+        },
+        {
+          id: 'pdf-q15', num: 15, topic: 'حذف النون الخفيفة',
+          question: 'إذا جاء بعد الفعل المضارع المؤكد بنون التوكيد الخفيفة كلمة تبدأ بحرف ساكن (نحو: اضربَنْ الرَّجل):',
+          options: ['تبقى النون الخفيفة ساكنة وتُحرك الكلمة التالية بالكسر', 'يجب حذف النون لالتقاء الساكنين ويبقى ما قبلها مفتوحًا دليلًا عليها', 'تُقلب النون واوًا', 'يجب توكيده بالثقيلة بدلًا من الخفيفة'],
+          correct: 1,
+          explanation: 'إذا ولي نون التوكيد الخفيفة ساكن وجب حذفها لالتقاء الساكنين ويبقى ما قبلها مفتوحًا دليلًا عليها.'
+        },
+        {
+          id: 'pdf-q16', num: 16, topic: 'الوقف على النون الخفيفة',
+          question: 'إذا وقفنا على الفعل المؤكد بنون التوكيد الخفيفة وكان ما قبلها مفتوحًا، فإن النون:',
+          options: ['تُحذف وتبقى الفتحة', 'تُقلب ألفًا', 'تُقلب ياءً', 'تُشدد'],
+          correct: 1,
+          explanation: 'إذا وقفنا على الفعل المؤكد بالنون الخفيفة وكان ما قبلها مفتوحًا قُلبت النون ألفًا.'
+        },
+        {
+          id: 'pdf-q17', num: 17, topic: 'أن المخففة من الثقيلة',
+          question: 'في نموذج إعراب «ظننت أن ينجح المقصر» حيث (أن) مخففة من الثقيلة:',
+          options: ['(أن) ناصبة للفعل المضارع، و(ينجح) منصوب', 'اسمها ضمير محذوف تقديره (أنه) في محل نصب، و(ينجح) مضارع مرفوع، والجملة الفعلية في محل رفع خبرها', '(أن) حرف جر، و(ينجح) مجرور لفظًا', 'اسمها ظاهر وهو (المقصر)'],
+          correct: 1,
+          explanation: 'اسم (أن) المخففة ضمير محذوف تقديره (أنه) في محل نصب، والمضارع (ينجح) مرفوع لتجرده، والجملة الفعلية في محل رفع خبرها.'
+        },
+        {
+          id: 'pdf-q18', num: 18, topic: 'وجوب إظهار أن',
+          question: 'يجب إظهار (أن) الناصبة إذا:',
+          options: ['وقعت بعد لام الجحود', 'وقعت بعد فاء السببية', 'وقعت بين لام الجر ولا النافية، نحو: (لئلا يعلم أهل الكتاب...)', 'وقعت بعد (حتى) الدالة على الاستقبال'],
+          correct: 2,
+          explanation: 'يجب إظهار (أن) الناصبة إذا وقعت بين لام الجر و(لا) النافية، نحو: (لئلا يعلم أهل الكتاب).'
+        },
+        {
+          id: 'pdf-q19', num: 19, topic: 'أوجه العطف بعد النهي',
+          question: 'في قولنا: «لا تأكل السمك وتشرب اللبن»، يجوز في (تشرب) ثلاثة أوجه إعرابية، من بينها:',
+          options: ['الجزم فقط؛ لأنه جواب شرط', 'النصب بـ(أن) مضمرة وجوبًا على أنه واو المعية، أو الجزم بالعطف، أو الرفع على الاستئناف', 'البناء على الفتح', 'الجزم بحذف حرف العلة'],
+          correct: 1,
+          explanation: 'يجوز فيه النصب بـ(أن) مضمرة وجوبًا (واو المعية)، أو الجزم عطفًا على المجزوم قبله، أو الرفع على أن الواو استئنافية.'
+        },
+        {
+          id: 'pdf-q20', num: 20, topic: 'حذف فاء السببية',
+          question: 'إذا حُذفت فاء السببية المسبوقة بـ«النفي»:',
+          options: ['يُجزم الفعل المضارع وجوبًا', 'يُنصب الفعل المضارع بـ(أن) مضمرة جوازًا', 'لا يجوز حذف الفاء وجزم الفعل إذا كان مسبوقًا بالنفي', 'يُبنى على السكون'],
+          correct: 2,
+          explanation: 'نبه المقرر على أنه لا يجوز حذف فاء السببية وجزم الفعل إذا كان مسبوقًا بالنفي.'
+        },
+        {
+          id: 'pdf-q21', num: 21, topic: 'شروط إذن',
+          question: 'يشترط لنصب الفعل المضارع بـ(إذن) ثلاثة شروط، منها:',
+          options: ['أن يكون الفعل دالًّا على الماضي', 'أن تكون متأخرة عن الفعل', 'أن تكون مصدرة (في أول جملتها)، متصلة بالفعل غير منفصلة عنه، والفعل دالّ على المستقبل', 'أن تُسبق بحرف جر'],
+          correct: 2,
+          explanation: 'تُشترط صدارة (إذن)، واتصالها بالفعل (أو فصلها بقسم فقط)، ودلالة الفعل على المستقبل.'
+        },
+        {
+          id: 'pdf-q22', num: 22, topic: 'تسكين لام الأمر',
+          question: 'تُسكَّن لام الأمر أحيانًا للتخفيف إذا سُبقت بحروف العطف (الواو، الفاء، ثم)، وحكم هذا التسكين في المقرر أنه:',
+          options: ['واجب لا يجوز كسرها', 'جائز لا واجب، والتسكين هو الأشهر', 'ممتنع في القرآن الكريم', 'خاص بالفعل الماضي'],
+          correct: 1,
+          explanation: 'تسكين لام الأمر بعد حروف العطف جائز لا واجب وهو الأشهر، وقد وردت القراءة بالكسر أيضًا.'
+        },
+        {
+          id: 'pdf-q23', num: 23, topic: 'الفرق بين لم ولما',
+          question: 'الفرق بين (لم) و(لما) في قلب معنى المضارع إلى الماضي هو أن (لما):',
+          options: ['تنفي الفعل ولا تتوقع حدوثه', 'فيها توقع حدوث الفعل، بخلاف (لم) فليس فيها ذلك', 'تنصب الفعل المضارع بعد قلب زمنه', 'لا تدخل إلا على الأفعال الخمسة'],
+          correct: 1,
+          explanation: 'تشترك (لم) و(لما) في قلب الزمن إلى الماضي، وتنفرد (لما) بأن فيها توقع حدوث الفعل.'
+        },
+        {
+          id: 'pdf-q24', num: 24, topic: 'صور جملتي الشرط والجواب',
+          question: 'من الصور التي زادها الدكتور في أنواع جملتي الشرط والجواب (بعد الأربع المشهورة عند النحاة):',
+          options: ['أن تكون الجملتان فعليتين فعلهما مضارع', 'أن تكون الجملتان فعليتين فعلهما ماضٍ', 'أن تكون الأولى فعلية فعلها مضارع والثانية اسمية مقترنة بالفاء (أو غيرها من الصور الأربع المضافة)', 'أن تكون الأولى اسمية والثانية فعلية بلا فاء'],
+          correct: 2,
+          explanation: 'أضاف المقرر أربع صور بعد الأربع المشهورة، منها مجيء الثانية اسمية أو فعلية مقترنة بالفاء.'
+        },
+        {
+          id: 'pdf-q25', num: 25, topic: 'المضارع بين الشرط والجواب',
+          question: 'إذا جاء الفعل المضارع مقرونًا بالواو أو الفاء «بين الشرط وجوابه» (نحو: ومن يقترب منا ويخضع نؤوه):',
+          options: ['يجوز فيه ثلاثة أوجه: الجزم والنصب والرفع', 'يجوز فيه وجهان فقط: الجزم (عطفًا على فعل الشرط) والنصب بـ(أن) مضمرة وجوبًا', 'يجب نصبه فقط', 'يجب رفعه فقط'],
+          correct: 1,
+          explanation: 'إذا وقع المضارع المقرون بالواو أو الفاء بين الشرط وجوابه جاز فيه وجهان فقط: الجزم عطفًا، والنصب بـ(أن) مضمرة وجوبًا.'
+        },
+        {
+          id: 'pdf-q26', num: 26, topic: 'اجتماع الشرط والقسم',
+          question: 'إذا اجتمع «شرط» و«قسم» ولم يتقدمهما ما يحتاج إلى خبر، فإن الجواب يكون:',
+          options: ['للمتأخر منهما دائمًا', 'للمتقدم منهما ويُحذف جواب المتأخر', 'لهما معًا وجوبًا', 'محذوفًا فيهما معًا'],
+          correct: 1,
+          explanation: 'عند اجتماع الشرط والقسم بلا متقدم يحتاج إلى خبر، يكون الجواب للمتقدم منهما ويُحذف جواب المتأخر.'
+        },
+        {
+          id: 'pdf-q27', num: 27, topic: 'شبه الصحيح',
+          question: 'أيٌّ من الكلمات الآتية يُعدّ من الأسماء «المنزَّلة منزلة الصحيح» (أو شبه الصحيح)؟',
+          options: ['عصا وفتى', 'القاضي والساعي', 'دلو وظبي', 'إنشاء وخضراء'],
+          correct: 2,
+          explanation: 'المنزَّل منزلة الصحيح (شبه الصحيح) ما آخره واو أو ياء ساكن ما قبله ويقبل الحركات والتنوين، نحو: دلو وظبي.'
+        },
+        {
+          id: 'pdf-q28', num: 28, topic: 'تثنية المقصور',
+          question: 'عند تثنية الاسم المقصور الذي ألفه رابعة فأكثر (نحو: مستشفى، مسعى):',
+          options: ['تُحذف الألف مطلقًا', 'تُقلب الألف ياءً عند التثنية مهما كان أصلها', 'تُقلب واوًا إذا كان أصلها واوًا', 'يبقى على حاله دون تغيير'],
+          correct: 1,
+          explanation: 'إذا كانت ألف الاسم المقصور رابعة فأكثر قُلبت ياءً عند التثنية مهما كان أصلها.'
+        },
+        {
+          id: 'pdf-q29', num: 29, topic: 'جمع المقصور جمع مذكر سالمًا',
+          question: 'عند جمع الاسم المقصور جمع مذكر سالمًا (نحو: المصطفى، الأعلى):',
+          options: ['تُحذف ألفه ويبقى ما قبل الواو أو الياء مفتوحًا (المصطفَون / المصطفَين)', 'تُحذف ألفه ويُضم ما قبل الواو ويُكسر ما قبل الياء', 'تُقلب ألفه واوًا في جميع الأحوال', 'لا يُجمع جمع مذكر سالمًا مطلقًا'],
+          correct: 0,
+          explanation: 'عند جمع الاسم المقصور جمع مذكر سالمًا تُحذف ألفه ويبقى ما قبل الواو أو الياء مفتوحًا للدلالة عليها.'
+        },
+        {
+          id: 'pdf-q30', num: 30, topic: 'المؤنث اللفظي',
+          question: 'الاسم الموصوف بأنه «مؤنث لفظي فقط» (مثل: طلحة، حمزة، زكرياء) هو:',
+          options: ['ما خلا لفظه من علامة التأنيث ودلّ على مؤنث', 'ما في لفظه علامة تأنيث ويدل على مؤنث', 'ما في لفظه علامة من علامات التأنيث ولكنه يدل على مذكر', 'ما لا يلد ولا يبيض مطلقًا'],
+          correct: 2,
+          explanation: 'المؤنث اللفظي فقط هو ما اشتمل لفظه على علامة تأنيث ولكنه يدل على مذكر.'
         }
-      ]
+      ],
+      tf: [
+        { id: 'pdf-t1', num: 1, topic: 'بناء الأفعال', question: 'يُبنى الفعل على الكسر في بعض الحالات، كالفعل الماضي المتصل بتاء الفاعل المكسورة.', correct: false, explanation: 'خطأ؛ الفعل لا يُبنى على الكسر مطلقًا؛ الكسرة في «جلستِ» حركة التاء المتحركة، أما الفعل فمبني على السكون.' },
+        { id: 'pdf-t2', num: 2, topic: 'وزن يدعون', question: 'يختلف وزن (يدعون) المسند إلى واو الجماعة عن وزن (يدعون) المسند إلى نون النسوة؛ فالأول على وزن (يَفْعُونَ) والثاني على وزن (يَفْعَلْنَ).', correct: true, explanation: 'صواب؛ مع واو الجماعة (يَفْعُونَ) بحذف لام الكلمة، ومع نون النسوة (يَفْعَلْنَ) بثبوت اللام.' },
+        { id: 'pdf-t3', num: 3, topic: 'همزة الاسم الممدود', question: 'في الاسم الممدود، تُعدّ همزة (خضراء) و(صحراء) منقلبة عن واو، وتُقلب واوًا في التثنية والجمع.', correct: false, explanation: 'خطأ؛ همزة (خضراء) و(صحراء) زائدة للتأنيث وليست منقلبة عن واو، وإن كانت تُقلب واوًا في التثنية والجمع.' },
+        { id: 'pdf-t4', num: 4, topic: 'شروط الاسم المقصور', question: 'الكلمات (أنا، يا، دعا، أبا في «رأيت أبا بكر») ليست من الاسم المقصور؛ لاختلاف شروط الاسم المقصور فيها.', correct: true, explanation: 'صواب؛ لأن «أنا» مبني، و«يا» حرف، و«دعا» فعل، و«أبا» ألفه غير لازمة.' },
+        { id: 'pdf-t5', num: 5, topic: 'الاسم المنقوص', question: 'الكلمات (قاضٍ، ساعٍ) ليست من الأسماء المنقوصة؛ لأن الياء محذوفة من آخرها لفظًا.', correct: false, explanation: 'خطأ؛ هما اسمان منقوصان، وحُذفت الياء وجاء التنوين لعلة صرفية.' },
+        { id: 'pdf-t6', num: 6, topic: 'شذوذ التثنية', question: 'شذّ في تثنية (رضا): (رضيان) بالياء، مع أن أصل الألف فيه واو.', correct: true, explanation: 'صواب؛ نُصّ في المقرر على شذوذ تثنية (رضا) على (رضيان) بالياء مع أن أصل ألفه واو.' },
+        { id: 'pdf-t7', num: 7, topic: 'التغيير المقدر في التكسير', question: 'جمع التكسير قد يكون تغييره «مقدرًا» عندما يتحد لفظ المفرد والجمع في الصورة، نحو كلمة (فلك) التي تأتي للمفرد والجمع بلفظ واحد.', correct: true, explanation: 'صواب؛ (فُلك) تأتي للمفرد والجمع بلفظ واحد فتقديره معنوي/مقدر بحسب السياق.' },
+        { id: 'pdf-t8', num: 8, topic: 'أوزان جمع القلة', question: 'أوزان جمع التكسير تنقسم إلى أوزان قلة (من 3 إلى 10) وأوزان كثرة (فوق 10)، ومن أوزان القلة: (أَفْعُل، أفعال، أفعلة، فِعْلَة).', correct: true, explanation: 'صواب؛ هذه هي أوزان جمع القلة الأربعة المقررة.' },
+        { id: 'pdf-t9', num: 9, topic: 'الأصل والفرع في التذكير والتأنيث', question: 'يُعدّ المؤنث هو الأصل عند النحاة، والمذكر هو الفرع؛ لأن المؤنث لا يحتاج إلى علامة.', correct: false, explanation: 'خطأ؛ المذكر هو الأصل لأنه لا يحتاج إلى علامة، والمؤنث فرع لاحتياجه إلى علامة.' },
+        { id: 'pdf-t10', num: 10, topic: 'معرفة المؤنث المعنوي', question: 'يُعرف المؤنث المعنوي أنه مؤنث من خلال الضمير العائد عليه، أو اسم الإشارة المشار به إليه، أو الاسم الموصول الآتي بعده.', correct: true, explanation: 'صواب؛ يُعرف بتأنيث الضمير العائد عليه، أو اسم الإشارة، أو الاسم الموصول.' }
+      ],
+      essay: {
+        id: 'pdf-essay',
+        title: 'ثالثًا: السؤال المقالي (اختبار المقرر الشامل — PDF)',
+        prompt: 'تناول بالشرح والتحليل الدقيق مسألة «اقتران جواب الشرط بالفاء» وما يرتبط بها من أحكام دقيقة وردت في المقرر، وذلك من خلال بيان:\n1. المواضع التي يجب فيها اقتران جواب الشرط بالفاء (مع التمثيل لكل موضع).\n2. حكم إقامة (إذا الفجائية) مقام الفاء في الجملة الاسمية، وحكم حذف الفاء الواقعة في جواب الشرط مع التمثيل.\n3. الفارق الإعرابي للفعل المضارع المقرون بالواو أو الفاء في حالتين: «بعد جواب الشرط» مقابل «بين الشرط وجوابه».',
+        guidance: [
+          {
+            heading: '١. المواضع التي يجب فيها اقتران جواب الشرط بالفاء',
+            body: 'مجموعة في البيت: (اسمية، طلبية، وبجامد / وبما ولن وقد وبالتسويف):\n• جملة اسمية مثبتة أو منفية، نحو: (فالنار مثوى لهم)، (فما له من مكرم).\n• جملة طلبية فعلية (أمر، نهي، استفهام)، نحو: (فاحكم بينهم)، (فلا تبغوا)، (فهل تشكره).\n• فعل جامد كـ(عسى، نعم، ليس)، نحو: (فعسى)، (فنعمّا)، (فليس).\n• جملة فعلية منفية بـ(ما)، نحو: (فما أرسلناك).\n• جملة فعلية منفية بـ(لن)، نحو: (فلن تجد له سبيلا).\n• جملة فعلية بدأت بـ(قد)، نحو: (فقد أطاع الله).\n• جملة فعلية بدأت بالتنفيس (السين أو سوف)، نحو: (فسوف يغنيكم)، (فسيعلمون).'
+          },
+          {
+            heading: '٢. إقامة (إذا الفجائية) مقام الفاء وحكم حذف الفاء',
+            body: '• إذا كان جواب الشرط جملة اسمية وجب اقترانها بالفاء، ويجوز إقامة (إذا) الفجائية مقام الفاء، نحو: (وإن تصبهم سيئة بما قدمت أيديهم إذا هم يقنطون).\n• قد تُحذف الفاء الواقعة في جواب الشرط في بعض الشواهد/الحالات، نحو: (وإن أطعتموهم إنكم لمشركون) و(من يفعل الحسنات الله يشكرها).'
+          },
+          {
+            heading: '٣. الفارق الإعرابي للفعل المضارع المقرون بالواو أو الفاء',
+            body: '• بعد جواب الشرط: يجوز فيه ثلاثة أوجه: الجزم بالعطف على المجزوم في جواب الشرط، والنصب بـ(أن) مضمرة وجوبًا، والرفع على الاستئناف، نحو: (فيغفر لمن يشاء).\n• بين الشرط وجوابه: يجوز فيه وجهان فقط: الجزم بالعطف على فعل الشرط، والنصب بـ(أن) مضمرة وجوبًا، نحو: (ويخضع) في قول الشاعر: (ومن يقترب منا ويخضع نؤوه).'
+          }
+        ]
+      }
     };
 
     // =========================================================================
-    // 2. حالة التطبيق (State)
+    // التبويب الثاني: امتحان 2025 (2025 / 2026م) — تاريخ الامتحان: 23 / 12 / 2025م
     // =========================================================================
-    const state = {
-      activeTab: 'all', // 'all' | 'mcq' | 'tf' | 'essay'
-      filter: 'all', // 'all' | 'unanswered' | 'incorrect' | 'correct'
-      hideAnswersUntilAnswered: true,
-      answers: {}, // { [questionId]: selectedIndex | boolean }
-      essayText: '',
-      essayRevealed: false,
-      summaryVisible: false
+    const EXAM_2025 = {
+      id: 'exam2025',
+      title: 'امتحان 2025 (2025 / 2026م)',
+      badgeText: 'امتحان 2025 (2025 / 2026م)',
+      meta: 'امتحان مقرر: النحو والصرف (الفعل المضارع والأسماء) • كود المادة: A212 • الفصل الدراسي الأول للعام الجامعي ٢٠٢٥ - ٢٠٢٦م • جامعة دمنهور، كلية الآداب، قسم اللغة العربية • تاريخ الامتحان: ٢٣ / ١٢ / ٢٠٢٥م • الدرجة: ١٠٠.',
+      mcq: [
+        {
+          id: '25-q1', num: 1, topic: 'إعراب الفعل المضارع',
+          question: 'رافع الفعل المضارع عند جمهور البصريين هو:',
+          options: ['وقوعه موقع الاسم', 'حروف المضارعة', 'التجرد من الناصب والجازم', 'مشابهته للاسم'],
+          correct: 2,
+          explanation: 'يرى جمهور البصريين أن العامل المعنوي لرفع الفعل المضارع هو تجرده من عوامل النصب وعوامل الجزم.'
+        },
+        {
+          id: '25-q2', num: 2, topic: 'جزم الفعل المضارع',
+          question: 'في قول الشاعر: (محمدُ تفدِ نفسَكَ كلُّ نفسٍ..)، الفعل (تفدِ) مجزوم بـ ... المحذوفة:',
+          options: ['إن الشرطية', 'لام الأمر', 'لم', 'لا الناهية'],
+          correct: 1,
+          explanation: 'التقدير: لتفدِ نفسَك كلُّ نفسٍ؛ فالفعل مجزوم بلام الأمر المحذوفة وعلامة جزمه حذف حرف العلة (الياء).'
+        },
+        {
+          id: '25-q3', num: 3, topic: 'توكيد الفعل بالنون',
+          question: 'عند اتصال نون التوكيد الثقيلة بالمضارع المسند إلى واو الجماعة:',
+          options: ['تحذف نون الرفع والواو', 'تبقى النون وتحذف الواو', 'تبقى النون والواو', 'تحذف نون الرفع وتبقى الواو'],
+          correct: 0,
+          explanation: 'تُحذف نون الرفع لكراهة توالي الأمثال، ثم تُحذف واو الجماعة لالتقاء الساكنين وتبقى الضمة قبلها دليلًا عليها.'
+        },
+        {
+          id: '25-q4', num: 4, topic: 'نواصب المضارع',
+          question: '(لن) تختلف عن (لا) النافية في:',
+          options: ['الدلالة على الماضي', 'عدم العمل', 'الزمن فقط', 'نفي المستقبل مع التأكيد'],
+          correct: 3,
+          explanation: '(لن) حرف نصب ونفي واستقبال يخلص المضارع للمستقبل مع تأكيد النفي، بخلاف (لا) النافية غير العاملة.'
+        },
+        {
+          id: '25-q5', num: 5, topic: 'فاء السببية',
+          question: 'فاء السببية تنصب المضارع بعدها بشرط أن تقع بعد:',
+          options: ['فعل أمر', 'إثبات محض', 'استفهام فقط', 'نفي محض أو طلب محض'],
+          correct: 3,
+          explanation: 'يُنصب المضارع بـ(أن) مضمرة وجوبًا بعد فاء السببية بشرط أن تُسبق بنفي محض أو طلب محض.'
+        },
+        {
+          id: '25-q6', num: 6, topic: 'واو المعية',
+          question: 'في قول الشاعر: (لا تنهَ عن خلقٍ وتأتيَ مثلَهُ)، الواو في (وتأتيَ):',
+          options: ['للمعية', 'عاطفة', 'استئنافية', 'زائدة'],
+          correct: 0,
+          explanation: 'الواو هنا للمعية بمعنى (مع) مسبوقة بنهي محض، ونُصب الفعل (تأتيَ) بـ(أن) مضمرة وجوبًا.'
+        },
+        {
+          id: '25-q7', num: 7, topic: 'إظهار (أن) وإضمارها',
+          question: '(أن) المصدرية تظهر وجوبًا إذا وقعت بين:',
+          options: ['المبتدأ والخبر', 'اسمها وخبرها', 'لام الجر، و(لا) النافية', 'الفعل والفاعل'],
+          correct: 2,
+          explanation: 'يجب إظهار (أن) الناصبة إذا وقعت بين لام الجر التعليلية و(لا) النافية، نحو قوله تعالى: (لئلا يعلم أهل الكتاب).'
+        },
+        {
+          id: '25-q8', num: 8, topic: 'أنواع اللام',
+          question: 'في قوله تعالى: (فالتقطهُ آلُ فرعونَ ليكونَ لهم عدوًّا)، اللام هنا تسمى:',
+          options: ['لام الأمر', 'لام المآل', 'لام الجحود', 'لام التعليل'],
+          correct: 1,
+          explanation: 'تسمى لام العاقبة أو لام المآل أو الصيرورة؛ لأنهم لم يلتقطوه بقصد أن يكون عدوًا، بل كانت تلك عاقبة الأمر ومآله.'
+        },
+        {
+          id: '25-q9', num: 9, topic: 'جوازم المضارع',
+          question: '(لم) تقلب زمن المضارع إلى:',
+          options: ['الحال', 'الماضي', 'المستقبل', 'لا تغير الزمن'],
+          correct: 1,
+          explanation: '(لم) و(لما) حرفا نفي وجزم وقلب، يقلبان دلالة الفعل المضارع الزمنية إلى الماضي.'
+        },
+        {
+          id: '25-q10', num: 10, topic: 'أحكام (لما)',
+          question: 'يجوز حذف مجزوم (لما) وذلك:',
+          options: ['اختيارًا مع الوقوف عليها', 'وجوبًا', 'ممتنع', 'للضرورة فقط'],
+          correct: 0,
+          explanation: 'يجوز حذف مجزوم (لما) والوقف عليها اختيارًا إذا دلّ عليه دليل.'
+        },
+        {
+          id: '25-q11', num: 11, topic: 'الشرط مع (لم)',
+          question: 'عند دخول أداة شرط على (لم):',
+          options: ['يبطل عملها', 'يتجرد المضارع للاستقبال', 'ينتقل للماضي', 'يبنى الفعل'],
+          correct: 1,
+          explanation: 'أداة الشرط تخلص الفعل للاستقبال، فإذا دخلت على (لم) غلبتها وخلصت المضارع للدلالة على المستقبل.'
+        },
+        {
+          id: '25-q12', num: 12, topic: 'إعراب أسماء الشرط',
+          question: '(من) الشرطية تُعرب مبتدأ إذا كان فعل الشرط:',
+          options: ['مبنيًا', 'متعديًا واقعًا على معناها', 'ماضيًا فقط', 'لازمًا أو ناسخًا أو متعديًا لأجنبي منها'],
+          correct: 3,
+          explanation: 'تُعرب (من) الشرطية مبتدأ إذا وقع بعدها فعل لازم، أو فعل ناقص (ناسخ)، أو فعل متعدٍّ استوفى مفعوله (متعديًا لأجنبي منها).'
+        },
+        {
+          id: '25-q13', num: 13, topic: 'أدوات الشرط الجازمة',
+          question: '(مهما) اسم شرط جازم على الأرجح وهي لـ:',
+          options: ['العاقل', 'غير العاقل', 'الزمان', 'المكان'],
+          correct: 1,
+          explanation: '(مهما) اسم شرط جازم على الأرجح عند البصريين، وتُستعمل للدلالة على غير العاقل مثل (ما).'
+        },
+        {
+          id: '25-q14', num: 14, topic: 'أحكام (أي) الشرطية',
+          question: 'في قوله تعالى: (أيًّا ما تدعوا فلهُ الأسماءُ الحسنى)، (ما) هنا:',
+          options: ['نافية', 'زائدة', 'موصولة', 'استفهامية'],
+          correct: 1,
+          explanation: '(ما) الواقعة بعد (أيًّا) زائدة للتوكيد لا تؤثر في عمل (أي) الشرطية الجازمة.'
+        },
+        {
+          id: '25-q15', num: 15, topic: 'جواب الشرط',
+          question: 'رفع جواب الشرط المضارع بعد فعل شرط ماضٍ:',
+          options: ['واجب', 'ممتنع', 'حسن وجائز', 'ضعيف'],
+          correct: 2,
+          explanation: 'إذا كان فعل الشرط ماضيًا وفعل الجواب مضارعًا جاز جزم الجواب ورفعه، وكلا الوجهين حسن وجائز.'
+        },
+        {
+          id: '25-q16', num: 16, topic: 'جواب الشرط',
+          question: 'رفع جواب الشرط المضارع بعد فعل شرط مضارع:',
+          options: ['ضعيف واهٍ', 'واجب', 'حسن', 'ممتنع'],
+          correct: 0,
+          explanation: 'إذا كان فعلا الشرط والجواب مضارعين وجب جزمهما، ويُعدّ رفع جواب الشرط حينئذ ضعيفًا واهيًا.'
+        },
+        {
+          id: '25-q17', num: 17, topic: 'اقتران جواب الشرط بالفاء',
+          question: '(إذا) الفجائية تغني عن فاء الجزاء بشرط أن يكون الجواب:',
+          options: ['فعليًا', 'اسميًا', 'شبه جملة', 'حرفًا'],
+          correct: 1,
+          explanation: 'يجوز أن تنوب (إذا) الفجائية مناب فاء الجزاء بشرط أن يكون جواب الشرط جملة اسمية موجبة، نحو: (إذا هم يقنطون).'
+        },
+        {
+          id: '25-q18', num: 18, topic: 'العطف على جواب الشرط',
+          question: 'يجوز في المضارع المعطوف على جواب الشرط:',
+          options: ['الرفع والنصب والجزم', 'الجزم فقط', 'الرفع فقط', 'النصب فقط'],
+          correct: 0,
+          explanation: 'المضارع المقرون بالفاء أو الواو بعد جواب الشرط يجوز فيه الأوجه الثلاثة: الجزم بالعطف، والنصب بـ(أن) مضمرة، والرفع على الاستئناف.'
+        },
+        {
+          id: '25-q19', num: 19, topic: 'حذف جواب الشرط',
+          question: 'يُحذف جواب الشرط بشرط:',
+          options: ['عدم وجود قرينة', 'أن يكون فعل الشرط مضارعًا', 'أن يكون أمرًا', 'أن يكون فعل الشرط ماضيًا ويوجد دليل'],
+          correct: 3,
+          explanation: 'يُحذف جواب الشرط إذا دلّ عليه دليل وكان فعل الشرط ماضيًا (لفظًا أو معنى بلم)، نحو: (أنبئوني بأسماء هؤلاء إن كنتم صادقين).'
+        },
+        {
+          id: '25-q20', num: 20, topic: 'حذف فعل الشرط',
+          question: 'يُحذف فعل الشرط بشرطين أحدهما أن تكون الأداة:',
+          options: ['مهما', 'من', 'إن المدغمة في (لا)', 'أي'],
+          correct: 2,
+          explanation: 'يُحذف فعل الشرط جوازًا إذا دلّ عليه دليل وكانت الأداة (إنْ) مقرونة بـ(لا) النافية فتُدغم فيها لتصير (إلّا).'
+        },
+        {
+          id: '25-q21', num: 21, topic: 'حذف فعل الشرط',
+          question: 'في قولك: (قل خيرًا وإلا فاصمت)، المحذوف:',
+          options: ['جواب الشرط', 'فعل الشرط', 'حرف الجر', 'أداة الشرط'],
+          correct: 1,
+          explanation: 'التقدير: قل خيرًا وإن لا تقل خيرًا فاصمت؛ فالمحذوف هو فعل الشرط (تقل خيرًا).'
+        },
+        {
+          id: '25-q22', num: 22, topic: 'اجتماع الشرط والقسم',
+          question: 'إذا تقدم على الشرط والقَسَم ذو خبر (كالمبتدأ) فالجواب:',
+          options: ['للشرط', 'للقسم', 'محذوف', 'كل ما سبق'],
+          correct: 0,
+          explanation: 'إذا تقدمهما ذو خبر (مبتدأ، أو ناسخ) رُجّح الشرط مطلقًا فيُذكر جوابه سواء أكان متقدمًا أم متأخرًا عن القسم.'
+        },
+        {
+          id: '25-q23', num: 23, topic: 'أقسام التنوين',
+          question: 'تنوين المقابلة يلحق:',
+          options: ['جمع المذكر السالم', 'جمع المؤنث السالم', 'الاسم المفرد', 'اسم الفعل'],
+          correct: 1,
+          explanation: 'تنوين المقابلة هو اللاحق لجمع المؤنث السالم (نحو: مسلماتٍ) ليكون في مقابلة النون في جمع المذكر السالم.'
+        },
+        {
+          id: '25-q24', num: 24, topic: 'أقسام التنوين',
+          question: 'في قوله تعالى: (يومئذٍ يفرحُ المؤمنون)، التنوين في (يومئذٍ) تنوين:',
+          options: ['تنكير', 'تمكين', 'مقابلة', 'عوض'],
+          correct: 3,
+          explanation: 'التنوين في (إذْ) تنوين عوض عن جملة محذوفة؛ والتقدير: يوم إذ يغلب الروم الفرس يفرح المؤمنون.'
+        },
+        {
+          id: '25-q25', num: 25, topic: 'علامات الاسم',
+          question: 'من علامات الاسم: الإسناد إليه، وهذه العلامة:',
+          options: ['أقل العلامات نفعًا', 'أنفع العلامات', 'خاصة بالمعرب', 'خاصة بالمبني'],
+          correct: 1,
+          explanation: 'الإسناد إليه (الحديث عنه) هو أنفع علامات الاسم؛ لأنه يُستدل به على اسمية ما لا يقبل الجر ولا التنوين ولا أل مثل الضمائر.'
+        },
+        {
+          id: '25-q26', num: 26, topic: 'حذف الشرط والجواب',
+          question: 'قد يُحذف الشرط والجواب معًا:',
+          options: ['وجوبًا', 'ممتنع', 'للعلم بهما', 'للضرورة فقط'],
+          correct: 2,
+          explanation: 'يجوز حذف جملتي الشرط والجواب معًا وتبقى أداة الشرط وحدها للعلم بهما من السياق، نحو: «قالت بنات العم يا سلمى وإنْ».'
+        },
+        {
+          id: '25-q27', num: 27, topic: 'نصب المضارع بعد الفاء',
+          question: 'قول الشاعر: (يا ابنَ الكرامِ ألا تدنو فتُبصرَ ما). نصب (تبصر) بعد فاء السببية في جواب:',
+          options: ['النفي', 'الاستثناء', 'النداء', 'العرض'],
+          correct: 3,
+          explanation: '(ألا) أداة عرض تفيد الطلب برفق ولين، فنُصب المضارع (فتبصرَ) بأن مضمرة وجوبًا بعد فاء السببية الواقعة في جواب العرض.'
+        },
+        {
+          id: '25-q28', num: 28, topic: 'إضمار (أن) وجوبًا',
+          question: 'تُضمر (أن) المصدرية وجوبًا بعد (أو) العاطفة إذا كانت بمعنى:',
+          options: ['لام التعليل', 'إن الشرطية', 'كي', 'حتى'],
+          correct: 3,
+          explanation: 'تُضمر (أن) وجوبًا بعد (أو) التي بمعنى (حتى) أو بمعنى (إلا) الاستثنائية.'
+        },
+        {
+          id: '25-q29', num: 29, topic: 'فاء السببية',
+          question: 'الفاء في (فنستريحا) في قول الشاعر: (يا ناقُ سيري عنقًا فسيحًا إلى سليمانَ فنستريحا) فاء:',
+          options: ['سببية', 'جزاء', 'عاطفة', 'استئنافية'],
+          correct: 0,
+          explanation: 'الفاء سببية مسبوقة بأمر محض (سيري)، والفعل (نستريحا) منصوب بأن مضمرة وجوبًا والألف للإطلاق.'
+        },
+        {
+          id: '25-q30', num: 30, topic: 'معاني (أي) الشرطية',
+          question: '(أي) الشرطية تكون بحسب:',
+          options: ['موقعها فقط', 'ما تضاف إليه', 'العامل فيها', 'زمنها'],
+          correct: 1,
+          explanation: '(أي) الشرطية ملازمة للإضافة، ويتحدد معناها (عاقل، غير عاقل، زمان، مكان، مصدر) بحسب الاسم الذي تضاف إليه.'
+        },
+        {
+          id: '25-q31', num: 31, topic: 'تطبيقات قرآنية',
+          question: 'شبه الجملة (لهم) في قوله تعالى: (مَا لَهُم بِهِ مِنْ عِلْمٍ وَلَا لِآبَائِهِمْ كَبُرَتْ كَلِمَةً ... ):',
+          options: ['اسم (ما)', 'خبر (ما)', 'خبر مقدم', 'متعلق بـ(كبرت)'],
+          correct: 1,
+          explanation: '(ما) نافية مهملة لتقدم الخبر، وشبه الجملة (لهم) متعلق بمحذوف خبر مقدم في المعنى لـ(ما)، و(علم) مبتدأ مؤخر مجرور لفظًا بـ(من) الزائدة.'
+        },
+        {
+          id: '25-q32', num: 32, topic: 'تطبيقات قرآنية',
+          question: 'إعراب (كلمةً) في الآية السابقة:',
+          options: ['فاعل', 'نائب فاعل', 'مفعول به ثانٍ', 'تمييز'],
+          correct: 3,
+          explanation: 'الفاعل في (كبرت) ضمير مستتر يعود على الكلمة المفهومة من السياق، و(كلمةً) تمييز منصوب مفسّر للضمير.'
+        },
+        {
+          id: '25-q33', num: 33, topic: 'تطبيقات قرآنية',
+          question: 'في قوله تعالى: (الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ)، شبه الجملة (فيه) متعلق بـ:',
+          options: ['محذوف', 'قوله (مختلفون)', 'الفعل (يتساءلون)', 'الضمير (هم)'],
+          correct: 1,
+          explanation: 'شبه الجملة (فيه) متعلق باسم الفاعل (مختلفون)؛ لأن المشتق يعمل عمل فعله ويُعلّق به الجار والمجرور.'
+        },
+        {
+          id: '25-q34', num: 34, topic: 'المصدر المؤول',
+          question: 'في قوله تعالى: (وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا . لِّنُخْرِجَ بِهِ...) المصدر المؤول من أن المضمرة والفعل (نُخْرِج):',
+          options: ['في محل جر', 'في محل نصب', 'في محل رفع', 'لا محل له من الإعراب'],
+          correct: 0,
+          explanation: 'اللام حرف جر يفيد التعليل، و(نخرج) منصوب بأن مضمرة جوازًا، والمصدر المؤول في محل جر بحرف الجر اللام.'
+        },
+        {
+          id: '25-q35', num: 35, topic: 'المشتقات والصرف',
+          question: 'كلمة (المعصرات) في الآية السابقة:',
+          options: ['اسم مفعول', 'اسم فاعل من (عصر)', 'اسم فاعل من (أعصر)', 'اسم مكان'],
+          correct: 2,
+          explanation: 'مفردها مُعصِرة بضم الميم وكسر الصاد، فهي اسم فاعل من الفعل الرباعي (أعصر) بمعنى السحب التي حان لها أن تُعصر بالمطر.'
+        },
+        {
+          id: '25-q36', num: 36, topic: 'جزم المضارع في جواب الطلب',
+          question: 'في قول الرسول (ص): «وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا»، (تمحها) فعل مضارع:',
+          options: ['مجزوم بحذف حرف العلة', 'مرفوع بالضمة', 'مجزوم بالسكون', 'منصوب بالفتحة مقدرة'],
+          correct: 0,
+          explanation: '(تمحُها) فعل مضارع مجزوم في جواب الطلب (أو جواب شرط مقدر) وعلامة جزمه حذف حرف العلة الواو من آخره.'
+        },
+        {
+          id: '25-q37', num: 37, topic: 'المشتقات والصرف',
+          question: 'كلمة (السيئة) في الحديث السابق:',
+          options: ['صفة مشبهة', 'صيغة مبالغة', 'اسم فاعل', 'اسم مصدر'],
+          correct: 0,
+          explanation: 'السيئة (مؤنث سيّئ على وزن فَيْعِل من ساء يسوء) صفة مشبهة باسم الفاعل.'
+        },
+        {
+          id: '25-q38', num: 38, topic: 'تطبيقات قرآنية',
+          question: 'في قوله تعالى: (وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا)، كلمة (سباتًا):',
+          options: ['مفعول به أول', 'مفعول به ثانٍ', 'حال', 'مفعول لأجله'],
+          correct: 1,
+          explanation: 'الفعل (جعل) هنا بمعنى صيّر ينصب مفعولين: (نومكم) مفعول به أول، و(سباتًا) مفعول به ثانٍ.'
+        },
+        {
+          id: '25-q39', num: 39, topic: 'تطبيقات قرآنية',
+          question: 'قال تعالى: (إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا . لِلطَّاغِينَ مَآبًا). إعراب كلمة (مآبًا):',
+          options: ['حال من الضمير في الطاغين', 'ظرف زمان', 'خبر ثانٍ لكان', 'مفعول لأجله'],
+          correct: 2,
+          explanation: 'اسم (كانت) ضمير مستتر يعود على جهنم، و(مرصادًا) خبر كان أول، و(مآبًا) خبر كان ثانٍ منصوب.'
+        },
+        {
+          id: '25-q40', num: 40, topic: 'أدوات الشرط',
+          question: 'قال الرسول (ص): «اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ ... »، نوع (ما) في حيثما:',
+          options: ['اسم موصول', 'حرف زائد', 'حرف نفي', 'اسم استفهام'],
+          correct: 1,
+          explanation: '(ما) المتصلة بـ(حيث) حرف زائد كافة لها عن الإضافة ومهيئة لها للجزم، ولا محل لها من الإعراب.'
+        },
+        {
+          id: '25-q41', num: 41, topic: 'الهمزة ومعانيها',
+          question: 'الهمزة في قوله تعالى: (أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا) همزة ...:',
+          options: ['تسوية', 'استفهام تقريري', 'مضارعة', 'نداء'],
+          correct: 1,
+          explanation: 'دخلت همزة الاستفهام على النفي (لم نجعل) لإفادة الاستفهام التقريري، أي: قد جعلنا الأرض مهادًا.'
+        },
+        {
+          id: '25-q42', num: 42, topic: 'حروف الجر و(ما)',
+          question: 'قال تعالى: (عَمَّ يَتَسَاءَلُونَ): في قوله (عمَّ) دخل حرف الجر (عن) على:',
+          options: ['حرف نفي', 'اسم موصول', '(ما) الكافة', 'اسم استفهام'],
+          correct: 3,
+          explanation: 'أصلها: عنْ + ما الاستفهامية، فحُذفت ألف (ما) الاستفهامية وجوبًا لدخول حرف الجر عليها وأُدغمت النون في الميم.'
+        },
+        {
+          id: '25-q43', num: 43, topic: 'الميزان الصرفي',
+          question: 'قوله تعالى: (إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا). كلمة (ميقاتًا) بوزن:',
+          options: ['فيعال', 'مِفْعال', 'مَفْعِلة', 'مُفْعِل'],
+          correct: 1,
+          explanation: 'أصلها (مِوْقات) من (وَقَتَ) على وزن (مِفْعال)، فقُلبت الواو الساكنة ياءً لانكسار ما قبلها فصارت (ميقاتًا).'
+        },
+        {
+          id: '25-q44', num: 44, topic: 'جمع التكسير',
+          question: 'قوله تعالى: (... وَجَنَّاتٍ أَلْفَافًا)، كلمة (ألفافا) بوزن أفعال، ومفردها:',
+          options: ['لَفّ', 'لَفيف', 'لِفّ', 'كل ما سبق صحيح'],
+          correct: 3,
+          explanation: '(ألفاف) جمع تكسير على وزن أفعال، وقد ذُكر في مفرده (لَفّ) و(لِفّ) و(لَفيف) فكل ما سبق صحيح.'
+        },
+        {
+          id: '25-q45', num: 45, topic: 'محل الجمل من الإعراب',
+          question: 'جملة (يُنفَخُ) في قوله تعالى: (يَوْمَ يُنفَخُ فِي الصُّورِ فَتَأْتُونَ...)، في محل:',
+          options: ['جر مضاف إليه', 'نصب بدل', 'رفع خبر', 'نصب حال'],
+          correct: 0,
+          explanation: '(يوم) ظرف زمان مضاف إلى الجملة الفعلية بعده، فجملة (يُنفخ في الصور) في محل جر مضاف إليه.'
+        }
+      ],
+      tf: [
+        { id: '25-t1', num: 1, topic: 'حروف النصب', question: '(إذن) سُميت حرف جزاء لأن الكلام الداخلة عليه يكون جزاءً لمضمون الكلام السابق.', correct: true, explanation: 'صواب؛ فهي حرف جواب وجزاء ونصب واستقبال.' },
+        { id: '25-t2', num: 2, topic: 'أحكام (لما)', question: '(لما) النافية الجازمة يجوز أن تسبقها إحدى أدوات الشرط.', correct: false, explanation: 'خطأ؛ (لما) الجازمة لا تقع بعد أداة شرط، بخلاف (لم) التي يجوز دخول أداة الشرط عليها.' },
+        { id: '25-t3', num: 3, topic: 'أنواع (حتى)', question: '(حتى) في قول الشاعر: (فما زالت القتلى تمج دماءها بدجلة حتى ماء دجلة أشكل)، ابتدائية.', correct: true, explanation: 'صواب؛ (حتى) هنا ابتدائية وقع بعدها جملة اسمية (ماء دجلة أشكل).' },
+        { id: '25-t4', num: 4, topic: 'تركيب (كيما)', question: '(كيما) لفظ مركب من (كي) التعليلية و(ما) المصدرية.', correct: false, explanation: 'خطأ؛ الصواب أنها مركبة من (كي) و(ما) الكافة أو الزائدة.' },
+        { id: '25-t5', num: 5, topic: 'أدوات الشرط', question: '(حيثما) اسم شرط يُشترط اتصالها بـ (ما) الزائدة للعمل.', correct: true, explanation: 'صواب؛ (حيث) و(إذ) لا تجزمان إلا إذا اتصلت بهما (ما) الزائدة فصارتا (حيثما) و(إذما).' },
+        { id: '25-t6', num: 6, topic: 'تعريف التنوين', question: 'التنوين نون متحركة زائدة تلحق آخر الأسماء.', correct: false, explanation: 'خطأ؛ التنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا لا خطًا لغير توكيد.' },
+        { id: '25-t7', num: 7, topic: 'أقسام المعرفة', question: 'المعرفة تنقسم إلى ستة أقسام.', correct: true, explanation: 'صواب؛ أقسام المعارف ستة (الضمير، العلم، اسم الإشارة، الاسم الموصول، المعرف بأل، المضاف إلى معرفة) ويُزاد المنادى المقصود عند بعضهم.' },
+        { id: '25-t8', num: 8, topic: 'بناء اسم الإشارة', question: 'اسم الإشارة مبني دائمًا ولا يُعرب.', correct: false, explanation: 'خطأ؛ أسماء الإشارة مبنية إلا المثنى منها (هذان، هاتان) فيُعرب إعراب المثنى بالألف رفعًا وبالياء نصبًا وجرًا.' },
+        { id: '25-t9', num: 9, topic: 'بناء الفعل المضارع', question: 'الفعل (تنجحن) في قولك: (لتنجحنَّ أيتها المجدات)، مبني على السكون.', correct: true, explanation: 'صواب؛ لاتصاله بنون النسوة المفصولة بألف فارقة عن نون التوكيد الثقيلة (لتنجحنانِّ)، والعبرة بنون النسوة المباشرة.' },
+        { id: '25-t10', num: 10, topic: 'عامل رفع المضارع', question: 'اختلف النحاة في عامل رفع المضارع ولهم في ذلك أربعة أقوال.', correct: true, explanation: 'صواب؛ أشهرها قول البصريين (التجرد) وقول الكوفيين (وقوعه موقع الاسم) وأقوال أخرى.' },
+        { id: '25-t11', num: 11, topic: 'الميزان الصرفي', question: 'كلمة (الناس) - عند سيبويه - مشتقة من (نوس)، ووزنها العال.', correct: true, explanation: 'صواب؛ أصلها (أُناس) على وزن (فُعال)، حُذفت الهمزة فبقيت (ناس) على وزن (عال) ومع أل (العال).' },
+        { id: '25-t12', num: 12, topic: 'الإعلال والإبدال', question: '«اتق الله حيثما كنت ...». الفعل (اتقِ) أصله (اوتقى) بوزن افْتَعِل.', correct: true, explanation: 'صواب؛ من (وقى) على وزن افتعل، قُلبت الواو تاءً وأُدغمت في تاء الافتعال فصار (اتّقى) والأمر (اتّقِ).' },
+        { id: '25-t13', num: 13, topic: 'بناء فعل الأمر', question: '«وخالق الناس بخلق حسن»، خالق: فعل أمر مبني على حذف حرف العلة.', correct: false, explanation: 'خطأ؛ (خالِقْ) فعل أمر صحيح الآخر فهو مبني على السكون.' },
+        { id: '25-t14', num: 14, topic: 'إعراب الجمل وأشباه الجمل', question: '«... قل لي في الإسلام قولًا...»، شبه الجملة (في الإسلام) في محل نصب حال.', correct: true, explanation: 'صواب؛ أصلها صفة للنكرة (قولًا في الإسلام) فلما تقدمت على المنعوت أُعربت حالًا.' },
+        { id: '25-t15', num: 15, topic: 'أدوات الشرط غير الجازمة', question: '«... إذا لم تستح فاصنع ما شئت»، جملة (فاصنع) في محل جزم جواب الشرط.', correct: false, explanation: 'خطأ؛ (إذا) أداة شرط غير جازمة، لذلك جملة جواب الشرط المقترنة بالفاء (فاصنع) لا محل لها من الإعراب.' }
+      ],
+      essay: {
+        id: '25-essay',
+        title: 'ثالثًا: السؤال المقالي / الشواهد (امتحان 2025)',
+        prompt: 'بيّن موضع الشاهد ووجه الاستشهاد في ضوء دراستك لما يأتي:\n1. لأستسهلنَّ الصعبَ أو أدركَ المنى    فما انقادتِ الآمالُ إلا لصابرِ\n2. إنْ تصرمونا وصلناكم وإنْ تصلوا    ملأتمُ أنفسَ الأعداءِ إرهابا',
+        guidance: [
+          {
+            heading: '١. «لأستسهلنَّ الصعبَ أو أدركَ المنى ... فما انقادتِ الآمالُ إلا لصابرِ»',
+            body: '• موضع الشاهد: قوله (أو أدركَ) بنصب الفعل المضارع (أدركَ).\n• وجه الاستشهاد: نُصب الفعل المضارع (أدركَ) بـ(أن) المصدرية المضمرة وجوبًا بعد (أو) العاطفة التي تأتي بمعنى (حتى) أو (إلا) الاستثنائية؛ والتقدير: لأستسهلنَّ الصعبَ حتى أدركَ المنى (أو إلا أن أدركَ المنى).'
+          },
+          {
+            heading: '٢. «إنْ تصرمونا وصلناكم وإنْ تصلوا ملأتمُ أنفسَ الأعداءِ إرهابا»',
+            body: '• موضع الشاهد: قوله (إن تصرمونا وصلناكم) و(وإن تصلوا ملأتم).\n• وجه الاستشهاد: مجيء جملتي الشرط والجواب على صورة أن تكون الأولى فعلية فعلها مضارع مجزوم (تصرمونا / تصلوا وعلامة جزمه حذف النون لأنه من الأفعال الخمسة) والثانية فعلية فعلها ماضٍ مبني في محل جزم جواب الشرط (وصلناكم / ملأتم).'
+          }
+        ]
+      }
     };
 
     // =========================================================================
-    // 3. دوال الحساب والتقييم
+    // التبويب الثالث: امتحان 2024 (2024 / 2025م) — تاريخ الامتحان: 30 / 12 / 2024م
     // =========================================================================
-    function getAllObjectiveQuestions() {
-      return [...MCQ_QUESTIONS, ...TF_QUESTIONS];
+    const EXAM_2024 = {
+      id: 'exam2024',
+      title: 'امتحان 2024 (2024 / 2025م)',
+      badgeText: 'امتحان 2024 (2024 / 2025م)',
+      meta: 'امتحان مقرر: النحو والصرف (الفعل المضارع والأسماء) • كود المادة: A212 • الفصل الدراسي الأول للعام الجامعي ٢٠٢٤ / ٢٠٢٥م • جامعة دمنهور، كلية الآداب، قسم اللغة العربية • تاريخ الامتحان: ٣٠ / ١٢ / ٢٠٢٤م • الدرجة: ١٠٠.',
+      mcq: [
+        {
+          id: '24-q1', num: 1, topic: 'تقدير المحذوف في البسملة',
+          question: 'في قوله تعالى: (بسم الله الرحمن الرحيم) الجار والمجرور متعلقان بمحذوف تقديره "أبدأ" هو:',
+          options: ['قول البصريين', 'قول الكوفيين', 'قول كل النحاة', 'لا شيء مما سبق'],
+          correct: 0,
+          explanation: 'يُقدّر البصريون المحذوف في البسملة اسمًا (ابتدائي بسم الله) ويُقدّره الكوفيون فعلًا (أبدأ بسم الله)، والمثبت في ورقة الامتحان هو الاختيار (A) قول البصريين.'
+        },
+        {
+          id: '24-q2', num: 2, topic: 'حذف الشرط والجواب',
+          question: 'في قوله: "قالت بنات العم يا سلمى وإن كان فقيرًا معدمًا" شاهد على:',
+          options: ['حذف الجواب', 'حذف الشرط', 'كل ما سبق', 'لا شيء مما سبق'],
+          correct: 2,
+          explanation: 'الشاهد في آخر البيت (قالت وإنْ) حيث حُذفت جملتا الشرط والجواب معًا للعلم بهما؛ والتقدير: وإن كان فقيرًا معدمًا رضيته.'
+        },
+        {
+          id: '24-q3', num: 3, topic: 'جمع المذكر السالم',
+          question: 'تقول في جمع: الأعلى والقاضي والوضّاء:',
+          options: ['الأعلون والقاضون والوضاؤون', 'الأعلون والقاضيون والوضاؤون', 'لا شيء مما سبق', 'الأعليون والقاضيون والوضاوون'],
+          correct: 0,
+          explanation: 'المقصور (الأعلى) تُحذف ألفه ويبقى ما قبل الواو مفتوحًا (الأعلَون)، والمنقوص (القاضي) تُحذف ياؤه ويُضم ما قبل الواو (القاضُون)، والممدود ذو الهمزة الأصلية (الوضّاء) تبقى همزته (الوضاؤون).'
+        },
+        {
+          id: '24-q4', num: 4, topic: 'توجيهات نحوية',
+          question: 'جملة منه فاحتنكك (بفتح التاء):',
+          options: ['صحيحة نحويًا', 'فصيحة نحويًا', 'فيها خلاف بين النحاة', 'غير صحيحة مطلقًا'],
+          correct: 2,
+          explanation: 'وردت في المسائل الخلافية عند النحاة بشأن فك الإدغام أو الإعلال وحركته، ففيها خلاف بين النحاة.'
+        },
+        {
+          id: '24-q5', num: 5, topic: 'إظهار (أن) وإضمارها',
+          question: 'قوله تعالى: (لئلا يعلم أهل الكتاب) شاهد على:',
+          options: ['وجوب إظهار أن', 'جواز إظهار أن', 'لا شيء مما سبق', 'وجوب إضمار أن'],
+          correct: 0,
+          explanation: 'يجب إظهار (أن) الناصبة إذا وقعت بين لام الجر التعليلية و(لا) النافية.'
+        },
+        {
+          id: '24-q6', num: 6, topic: 'جموع القلة',
+          question: 'من أوزان جموع التكسير أربعة أوزان لجمع القلة هي:',
+          options: ['أفعال وأفعل وأفعلة وفعلاء', 'أفعال وأفعل وأفعلة وفعلة', 'أفعال وأفعل وأفعلاء وفعلة', 'فُعْل وفُعُل وفِعَل وفُعَل'],
+          correct: 1,
+          explanation: 'أوزان جمع القلة الأربعة هي: أَفْعُل، أَفْعال، أَفْعِلَة، فِعْلَة.'
+        },
+        {
+          id: '24-q7', num: 7, topic: 'تثنية الاسم المقصور',
+          question: 'تقول في تثنية: عصا ورضا ومنتدى:',
+          options: ['عصوان ورضيان ومنتديان', 'عصيان ورضيان ومنتديان', 'عصوان ورضوان ومنتديان', 'عصاوان ورضاوان ومنتداوان'],
+          correct: 0,
+          explanation: '(عصا) ألفها ثالثة أصلها واو فتُثنى (عصوان)، وشذّ في تثنية (رضا) قولهم (رضيان) بالياء مع أن أصل ألفها واو، و(منتدى) ألفها رابعة فتُقلب ياءً (منتديان).'
+        },
+        {
+          id: '24-q8', num: 8, topic: 'أنواع (لا)',
+          question: 'في قوله: (لا يؤمن أحدكم حتى يحب لأخيه ..) كلمة (لا):',
+          options: ['ناهية جازمة', 'نافية لا عمل لها', 'لا شيء مما سبق', 'ناصبة للمضارع'],
+          correct: 1,
+          explanation: '(لا) هنا نافية غير عاملة، والفعل المضارع (يؤمنُ) مرفوع لتجرده من الناصب والجازم.'
+        },
+        {
+          id: '24-q9', num: 9, topic: 'أحكام (أن) بعد العلم والظن',
+          question: 'درست في قولك: "علمت أن يفلح المجتهد" أن الفعل (يفلح):',
+          options: ['مرفوع', 'منصوب', 'جائز الرفع والنصب', 'مجزوم'],
+          correct: 0,
+          explanation: 'إذا سُبقت (أن) بفعل علم أو يقين كانت مخففة من الثقيلة، ويكون الفعل المضارع بعدها مرفوعًا.'
+        },
+        {
+          id: '24-q10', num: 10, topic: 'بناء الفعل الماضي',
+          question: 'في قوله: (بني الإسلام على خمس) نقول إن الفعل "بني" مبني:',
+          options: ['على الفتح', 'لما لم يسم فاعله', 'كل ما سبق', 'على السكون'],
+          correct: 0,
+          explanation: 'الفعل الماضي (بُنِيَ) مبني على الفتح الظاهر، وهو مبني للمجهول (لما لم يُسمّ فاعله)، والمثبت في الورقة هو الاختيار (A).'
+        },
+        {
+          id: '24-q11', num: 11, topic: 'نواصب المضارع',
+          question: 'قوله تعالى: (وما كان الله ليعذبهم وأنت فيهم) الفعل (يعذب) منصوب بـ:',
+          options: ['لام الجحود', 'أن مضمرة جوازًا', 'أن مضمرة وجوبًا', 'الفتحة المقدرة'],
+          correct: 2,
+          explanation: 'الفعل المضارع منصوب بـ(أن) مضمرة وجوبًا بعد لام الجحود المسبوقة بكون منفي (ما كان).'
+        },
+        {
+          id: '24-q12', num: 12, topic: 'تغيير جمع التكسير',
+          question: 'قولك في جمع رَجُل على رجال (جمع تكسير): إنما جاء التغيير فيه بـ:',
+          options: ['بالزيادة', 'بالشكل', 'لا شيء مما سبق', 'بالنقص فقط'],
+          correct: 2,
+          explanation: 'التغيير في جمع (رَجُل) على (رِجال) حصل بالشكل والزيادة معًا (كسر الراء وفتح الجيم وزيادة الألف)، لذا فالإجابة (لا شيء مما سبق).'
+        },
+        {
+          id: '24-q13', num: 13, topic: 'بناء الفعل المضارع',
+          question: 'قوله تعالى: (والوالدات يرضعن أولادهن حولين كاملين) شاهد على:',
+          options: ['إعراب الفعل المضارع', 'بناء المضارع على الفتح', 'لا شيء مما سبق', 'حذف النون'],
+          correct: 2,
+          explanation: 'الفعل (يرضعن) مبني على السكون لاتصاله بنون النسوة، وليس معربًا ولا مبنيًا على الفتح.'
+        },
+        {
+          id: '24-q14', num: 14, topic: 'الميزان الصرفي والمحذوفات',
+          question: 'في قوله: (المسلم من سلم المسلمون من لسانه ويده) المحذوف من "يد" هو:',
+          options: ['الياء', 'الواو', 'يجوز كل ما سبق', 'الألف'],
+          correct: 0,
+          explanation: 'أصل كلمة (يد) هو (يَدْيٌ) على وزن فَعْل، فحُذفت لامها وهي الياء تخفيفًا.'
+        },
+        {
+          id: '24-q15', num: 15, topic: 'إضمار (أن) جوازًا',
+          question: 'قول الشاعر: "ولبس عباءة وتقر عيني أحب إلي من لبس الشفوف" شاهد على نصب المضارع بـ:',
+          options: ['أن مضمرة جوازًا', 'أن مضمرة وجوبًا', 'واو المعية', 'لام التعليل'],
+          correct: 0,
+          explanation: 'نُصب الفعل (تقرَّ) بأن مضمرة جوازًا بعد حرف العطف (الواو) المسبوق باسم خالص (المصدر: لُبس).'
+        },
+        {
+          id: '24-q16', num: 16, topic: 'حركة حرف المضارعة',
+          question: 'حركة حرف المضارعة في غير المشهور من اللغة:',
+          options: ['الفتحة والضمة', 'الفتحة والكسرة', 'لا شيء مما سبق', 'الضمة والكسرة'],
+          correct: 1,
+          explanation: 'في المشهور يُفتح حرف المضارعة في الثلاثي والخماسي والسداسي ويُضم في الرباعي، وفي غير المشهور (لهجة التلتلة) يُكسر مع الفتح.'
+        },
+        {
+          id: '24-q17', num: 17, topic: 'إعراب أسماء الشرط',
+          question: 'في قوله ﷺ: (ما نهيتكم عنه فاجتنبوه) "ما" هنا:',
+          options: ['شرطية مبتدأ', 'موصولة مبتدأ', 'نافية لا محل لها', 'استفهامية'],
+          correct: 0,
+          explanation: '(ما) اسم شرط جازم مبني على السكون في محل رفع مبتدأ لأن فعل الشرط (نهيتكم) متعدٍّ استوفى مفعوله (الكاف).'
+        },
+        {
+          id: '24-q18', num: 18, topic: 'تقدير الخبر',
+          question: 'درست في قوله تعالى: (الحمد لله رب العالمين) أن خبر المبتدأ (الحمد):',
+          options: ['لله', 'محذوف', 'يجوز كل ما سبق', 'رب العالمين'],
+          correct: 0,
+          explanation: 'شبه الجملة (لله) هو الخبر (أو متعلق بمحذوف خبر)، والمثبت في ورقة الامتحان هو الاختيار (A) لله.'
+        },
+        {
+          id: '24-q19', num: 19, topic: 'دلالة المضارع على الحال',
+          question: 'قد يدل الفعل المضارع على الحال وحده إذا سبقته:',
+          options: ['ما النافية', 'لام الابتداء', 'كل ما سبق', 'السين'],
+          correct: 2,
+          explanation: 'يتجرد المضارع للدلالة على الحال وحده إذا دخلت عليه لام التوكيد (الابتداء) أو (ما) النافية أو ظرف يدل على الحال.'
+        },
+        {
+          id: '24-q20', num: 20, topic: 'المصدر المؤول',
+          question: 'في قوله: (.. وكرامة أن يطلع عليه الناس) "أن يطلع" مصدر مؤول:',
+          options: ['في محل رفع', 'في محل نصب', 'في محل جر', 'لا محل له'],
+          correct: 1,
+          explanation: 'المصدر المؤول (أن يطلع) في محل نصب (على نزع الخافض أو مفعول به بتضمين معنى الإكرام) كما هو مثبت في الاختيار (B).'
+        },
+        {
+          id: '24-q21', num: 21, topic: 'الشواهد الشعرية في الجزم',
+          question: 'قوله: "ومهما تكن عند امرئ من خليقة وإن خالها تخفى على الناس..." تمام الشاهد هو:',
+          options: ['تُعْلَمَا', 'تُعْلَمِ', 'لا شيء مما سبق', 'تُعْلَمُ'],
+          correct: 1,
+          explanation: 'تمام البيت: «تُعْلَمِ»، وهو جواب الشرط مجزوم وعلامة جزمه السكون وحُرّك بالكسر لأجل الروي والقافية.'
+        },
+        {
+          id: '24-q22', num: 22, topic: 'أنواع (ما)',
+          question: 'في قوله: (فإنما أهلك الذين من قبلكم كثرة مسائلهم ..) "ما":',
+          options: ['كافة حرف لا محل لها', 'موصولة في محل نصب', 'لا شيء مما سبق', 'شرطية'],
+          correct: 0,
+          explanation: '(ما) المتصلة بـ(إنّ) كافة تكفّها عن العمل وتهيئها للدخول على الجملة الفعلية، وهي حرف لا محل له من الإعراب.'
+        },
+        {
+          id: '24-q23', num: 23, topic: 'جزم المضارع في جواب الطلب',
+          question: 'في قوله: (يا سعد أطب مطعمك تكن مستجاب الدعوة) جُزم (تكن) لأنه:',
+          options: ['جواب لشرط محذوف', 'وقع في جواب الطلب', 'يجوز كل ما سبق', 'مسبوق بأداة جزم'],
+          correct: 2,
+          explanation: 'ذكر النحاة في سبب جزم المضارع في جواب الطلب قولين: الأول أنه جواب شرط محذوف مقدر، والثاني أنه مجزوم بالطلب نفسه، فيجوز كل ما سبق.'
+        },
+        {
+          id: '24-q24', num: 24, topic: 'إعراب الفعل المعتل',
+          question: 'يُعرب الفعل المضارع المعتل (بالألف والواو والياء) بعلامات أصلية في:',
+          options: ['الرفع والجزم', 'النصب والجزم', 'النصب والرفع', 'الجزم فقط'],
+          correct: 2,
+          explanation: 'في الرفع يُعرب بالضمة المقدرة (علامة أصلية مقدرة)، وفي النصب يُعرب بالفتحة المقدرة أو الظاهرة (علامة أصلية)، أما في الجزم فيُجزم بحذف حرف العلة (علامة فرعية).'
+        },
+        {
+          id: '24-q25', num: 25, topic: 'رفع الفعل المضارع',
+          question: 'في قوله تعالى: (إن الله يدافع عن الذين آمنوا) شاهد على:',
+          options: ['رفع الفعل المضارع', 'تجرد المضارع من نوني التوكيد والنسوة', 'كل ما سبق', 'بناء المضارع'],
+          correct: 0,
+          explanation: 'المثبت في ورقة الامتحان هو الاختيار (A) رفع الفعل المضارع لتجرده من الناصب والجازم.'
+        },
+        {
+          id: '24-q26', num: 26, topic: 'الضمائر المنفصلة',
+          question: 'في قوله تعالى: (إياك نعبد وإياك نستعين):',
+          options: ['"إيا" وحده هو الضمير', '"إياك" كله هو الضمير', 'يجوز كل ما سبق', 'الكاف وحدها هي الضمير'],
+          correct: 0,
+          explanation: 'الراجح عند جمهور النحاة أن (إيا) وحده هو الضمير المنفصل، وما يلحقه (الكاف/الهاء/الياء) حروف دالة على الخطاب أو الغيبة أو التكلم.'
+        },
+        {
+          id: '24-q27', num: 27, topic: 'إعراب المضارع وبناؤه',
+          question: 'الفعل المضارع في قوله تعالى: (لتبلون في أموالكم وأنفسكم):',
+          options: ['مبني', 'معرب', 'فيه خلاف بين النحاة', 'مبني على الفتح'],
+          correct: 1,
+          explanation: 'الفعل (لتُبْلَوُنَّ) معرب مرفوع وعلامة رفعه ثبوت النون المحذوفة لتوالي الأمثال؛ لأن نون التوكيد غير مباشرة لوجود واو الجماعة الفاصلة.'
+        },
+        {
+          id: '24-q28', num: 28, topic: 'اقتران جواب الشرط بالفاء',
+          question: 'إذا كان جواب الشرط جملة اسمية فإنه يقترن بـ:',
+          options: ['بالفاء', 'بإذا', 'كل ما سبق', 'بواو الحال'],
+          correct: 0,
+          explanation: 'يجب اقتران جواب الشرط بالفاء إذا كان جملة اسمية، وتنوب (إذا) الفجائية مناب الفاء أحيانًا في الاسمية الموجبة.'
+        },
+        {
+          id: '24-q29', num: 29, topic: 'تسمية الفعل المضارع',
+          question: 'سبب تسمية الفعل المضارع بهذا الاسم لأنه ضارع اسم الفاعل في:',
+          options: ['الإبهام والتخصيص', 'الجريان على نفس الحركة والسكون', 'كل ما سبق', 'البناء الدائم'],
+          correct: 2,
+          explanation: 'ضارع المضارعُ اسمَ الفاعل في الإبهام والتخصيص، ودخول لام الابتداء عليه، والجريان على نفس الحركات والسكنات (يَعْلَمُ = عَالِمُ).'
+        },
+        {
+          id: '24-q30', num: 30, topic: 'حذف حرف المضارعة',
+          question: 'يجوز حذف حرف المضارعة إذا كان أول الماضي:',
+          options: ['تاء نحو تتشاور', 'تاء نحو تتعلم', 'كل ما سبق', 'همزة نحو أكرم'],
+          correct: 2,
+          explanation: 'يجوز حذف إحدى التاءين في المضارع المبدوء بتاء وكان ماضيه مبدوءًا بتاء أيضًا، نحو: تتشاور -> تشاور، وتتعلم -> تعلم.'
+        },
+        {
+          id: '24-q31', num: 31, topic: 'أوزان جمع التكسير',
+          question: 'أسرى وصحائف وأبنية كلها جموع تكسير جاءت على أوزان:',
+          options: ['الكثرة', 'القلة', 'لا شيء مما سبق', 'المنتهى'],
+          correct: 2,
+          explanation: '(أسرى: فَعْلى) و(صحائف: فعائل) من أوزان الكثرة، بينما (أبنية: أفعلة) من أوزان القلة، فليست كلها من نوع واحد.'
+        },
+        {
+          id: '24-q32', num: 32, topic: 'المصادر والأوزان',
+          question: 'في قوله ﷺ: (البر حسن الخلق..) كلمة "البر" مصدر:',
+          options: ['بَرّ يبر بكسر الباء', 'بَرّ يبر بفتح الباء', 'لا شيء مما سبق', 'أبَرَّ يُبِرُّ'],
+          correct: 0,
+          explanation: 'البِرّ (بكسر الباء) مصدر الفعل الثلاثي بَرَّ يَبَرُّ برًّا وبِرًّا.'
+        },
+        {
+          id: '24-q33', num: 33, topic: 'إضمار (أن) جوازًا',
+          question: 'قول الشاعر: "لولا توقع معتر فأرضيه ..." شاهد على نصب الفعل المضارع بأن المضمرة جوازًا بعد:',
+          options: ['فاء السببية', 'فاء العطف', 'فيه خلاف بين النحاة', 'واو المعية'],
+          correct: 1,
+          explanation: 'الفاء عاطفة عطفت الفعل (أرضيَ) على اسم خالص وهو المصدر (توقّع)، فنُصب المضارع بـ(أن) مضمرة جوازًا.'
+        },
+        {
+          id: '24-q34', num: 34, topic: 'إعراب كلمة التوحيد',
+          question: 'في قوله ﷺ: (شهادة أن لا إله إلا الله) لفظ الجلالة (الله):',
+          options: ['بدل من إله مرفوع', 'بدل من إله منصوب', 'لا شيء مما سبق', 'خبر لا'],
+          correct: 0,
+          explanation: 'لفظ الجلالة (اللهُ) مرفوع على أنه بدل من محل (لا) مع اسمها (لا إله) وهو الرفع على الابتداء عند سيبويه.'
+        },
+        {
+          id: '24-q35', num: 35, topic: 'شروط النصب بـ(إذن)',
+          question: 'يُنصب الفعل المضارع بعد "إذن" إذا كانت مصدرة ومتصلة بالفعل و...:',
+          options: ['الكلام دال على الحال', 'الكلام دال على الاستقبال', 'يجوز كل ما سبق', 'مسبوقة بقسم'],
+          correct: 1,
+          explanation: 'شروط نصب المضارع بـ(إذن) ثلاثة: أن تكون في صدر جملتها، وأن يتصل الفعل بها (أو يفصل بقسم)، وأن يدل الفعل على المستقبل.'
+        },
+        {
+          id: '24-q36', num: 36, topic: 'أحكام نون التوكيد',
+          question: 'إذا لحق الفعل المضارع نون التوكيد فإنه يكون:',
+          options: ['مبنيًا على الفتح', 'معربًا', 'يجوز كل ما سبق', 'مبنيًا على السكون'],
+          correct: 2,
+          explanation: 'إذا باشرت نون التوكيد الفعل المضارع بُني على الفتح، وإذا لم تباشره (لفصل ألف الاثنين أو واو الجماعة أو ياء المخاطبة) كان معربًا، فيجوز كل ما سبق.'
+        },
+        {
+          id: '24-q37', num: 37, topic: 'المذكر والمؤنث',
+          question: 'إذا وضعنا اسم إشارة قبل كلمة (ذراعي) فإننا نقول:',
+          options: ['هذه ذراعي', 'هذا ذراعي', 'يجوز كل ما سبق', 'هذان ذراعي'],
+          correct: 0,
+          explanation: 'الذراع مؤنثة في اللغة العربية (مؤنث معنوي مجازي)، فيُشار إليها بـ(هذه).'
+        },
+        {
+          id: '24-q38', num: 38, topic: 'جزم المضارع في جواب الطلب',
+          question: 'في قول الشاعر: "قفا نبك من ذكرى حبيب ومنزل ..." جملة (نبك) تتكون من فعل وفاعل وهي:',
+          options: ['في محل جزم', 'في محل رفع', 'لا محل لها من الإعراب', 'في محل نصب'],
+          correct: 0,
+          explanation: '(نبكِ) فعل مضارع مجزوم في جواب الطلب (قفا) وعلامة جزمه حذف حرف العلة، والفاعل ضمير مستتر تقديره نحن.'
+        },
+        {
+          id: '24-q39', num: 39, topic: 'حذف الفاء من جواب الشرط',
+          question: 'درست أن قول الشاعر: "من يفعل الحسنات الله يشكرها" شاهد على:',
+          options: ['جزم الفعل المضارع', 'حذف الفاء في جواب الشرط', 'كل ما سبق', 'حذف أداة الشرط'],
+          correct: 1,
+          explanation: 'جواب الشرط جملة اسمية (الله يشكرها) وحُذفت منه الفاء للضرورة الشعرية؛ والتقدير: فالله يشكرها.'
+        },
+        {
+          id: '24-q40', num: 40, topic: 'نصب المضارع بعد الفاء',
+          question: 'قول الشاعر: "يا ناق سيري عنقا فسيحا إلى سليمان فنستريحا" شاهد على نصب الفعل المضارع:',
+          options: ['بفاء السببية', 'بأن', 'لا شيء مما سبق', 'بكي'],
+          correct: 1,
+          explanation: 'الناصب الحقيقي للفعل المضارع عند البصريين هو (أن) المصدرية المضمرة وجوبًا بعد فاء السببية، لا الفاء نفسها.'
+        },
+        {
+          id: '24-q41', num: 41, topic: 'الإبدال الصرفي',
+          question: 'في قوله تعالى: (اهدنا الصراط المستقيم) كلمة الصراط أصلها السراط، والإبدال فيها:',
+          options: ['قياسي', 'سماعي', 'فيه خلاف بين النحاة', 'ممتنع'],
+          correct: 2,
+          explanation: 'إبدال السين صادًا لمجاورة الطاء المفخمة في (السراط -> الصراط) مسألة اختلف فيها الصرفيون بين القياس والسماع.'
+        },
+        {
+          id: '24-q42', num: 42, topic: 'حذف فعل الشرط',
+          question: 'درست أن قول الشاعر: "فطلقها فلست لها بكفء وإلا يعل مفرقك الحسام" شاهد على:',
+          options: ['حذف فعل الشرط', 'جزم الفعل المضارع', 'كل ما سبق', 'حذف جواب الشرط'],
+          correct: 0,
+          explanation: 'الشاهد (وإلا يعلُ)؛ حيث أُدغمت (إن) الشرطية في (لا) النافية وحُذف فعل الشرط لدلالة ما قبله عليه؛ والتقدير: وإن لا تطلّقها يعلُ.'
+        },
+        {
+          id: '24-q43', num: 43, topic: 'إضمار (أن) شذوذًا',
+          question: 'في قول الشاعر: (ألا أيهذا الزاجري أحضر الوغى ...) درست أن الفعل (أحضر):',
+          options: ['مرفوع', 'منصوب قياسًا', 'منصوب شذوذًا', 'مجزوم'],
+          correct: 2,
+          explanation: 'نُصب الفعل (أحضرَ) بـ(أن) المحذوفة في غير مواضع الإضمار القياسية، فهو منصوب شذوذًا عند البصريين.'
+        },
+        {
+          id: '24-q44', num: 44, topic: 'التقديم والتأخير',
+          question: 'في قوله ﷺ: (من حسن إسلام المرء تركه ..) الجار والمجرور مقدمان:',
+          options: ['جوازًا', 'وجوبًا', 'فيه خلاف بين النحاة', 'للضرورة'],
+          correct: 0,
+          explanation: 'المبتدأ المؤخر (تركُه) معرفة بالإضافة إلى الضمير، فتقديم الخبر شبه الجملة (من حسن إسلام المرء) عليه جائز لا واجب.'
+        },
+        {
+          id: '24-q45', num: 45, topic: 'اجتماع الشرط والقسم',
+          question: 'في قولك: "محمد والله إن جاء أكرمه" الفعل (أكرم):',
+          options: ['يجب رفعه', 'يجب جزمه', 'يترجح جزمه', 'يمتنع جزمه'],
+          correct: 1,
+          explanation: 'لتقدم مبتدأ (محمد) يحتاج إلى خبر، يترجح الشرط وجوبًا على القسم فيُذكر جواب الشرط مجزومًا (أكرمْه).'
+        }
+      ],
+      tf: [
+        { id: '24-t1', num: 1, topic: 'أحرف المضارعة', question: 'إنما تُستعمل نون المضارعة للمتكلم إذا كان معه غيره مثنى كان أو جمعًا.', correct: true, explanation: 'صواب؛ النون للمتكلم ومعه غيره (مثنى أو جمعًا) أو للمعظّم نفسه.' },
+        { id: '24-t2', num: 2, topic: 'المصادر القياسية والسماعية', question: 'كل مصادر الأفعال الثلاثية سماعية، وكل مصادر غير الثلاثية قياسية.', correct: true, explanation: 'صواب؛ مصادر الثلاثي تُعرف بالسماع، أما الرباعي والخماسي والسداسي فمصادرها قياسية مضبوطة.' },
+        { id: '24-t3', num: 3, topic: 'الميزان الصرفي', question: 'لفظ الجلالة "الله" - على القول بأن له أصلًا هو (إله) - وزنه: [الفعال].', correct: false, explanation: 'خطأ؛ بعد حذف الهمزة من (الإله) تُحذف الفاء من الميزان فيكون وزنه (العال).' },
+        { id: '24-t4', num: 4, topic: 'أحكام (أن) بعد الظن', question: 'في قولك: "ظننت أن يحضر زيد" يجب نصب الفعل (يحضر).', correct: false, explanation: 'خطأ؛ إذا سُبقت (أن) بالظن جاز في المضارع بعدها وجهان: النصب على أنها ناصبة، والرفع على أنها مخففة من الثقيلة.' },
+        { id: '24-t5', num: 5, topic: 'جمع الاسم الممدود', question: 'قولك في الجمع: "إنشاءون" و"خضراون" و"بناءون" قول صحيح.', correct: false, explanation: 'خطأ؛ لأن (خضراء) همزتها للتأنيث فتُجمع جمع مؤنث سالمًا (خضراوات) وتُثنى (خضراوان)، ولا تُجمع جمع مذكر سالمًا إلا إذا سُمي بها مذكر عاقل.' },
+        { id: '24-t6', num: 6, topic: 'المجرد والمزيد', question: 'في قوله تعالى: (إياك نعبد): "نعبد": صحيح سالم، مزيد بالنون، متعدٍ، تام التصرف.', correct: false, explanation: 'خطأ؛ أحرف المضارعة (نأيت) لا تُعد من أحرف الزيادة التصريفية، فالفعل (نعبد) ثلاثي مجرد من (عَبَدَ).' },
+        { id: '24-t7', num: 7, topic: 'نواصب المضارع', question: 'في قولك: "أريد أن تقوم" يجوز رفع الفعل (تقوم)، وتكون أن هي المخففة من الثقيلة.', correct: false, explanation: 'خطأ؛ (أريد) لا يدل على علم ولا ظن، بل على طلب ورجاء وقوع الفعل، فيجب نصب المضارع بـ(أن) المصدرية الناصبة.' },
+        { id: '24-t8', num: 8, topic: 'علامات التأنيث', question: 'قد تكون الكسرة أحيانًا من علامات التأنيث.', correct: true, explanation: 'صواب؛ تظهر الكسرة علامة للتأنيث في مثل تاء الفاعل للمخاطبة (قمتِ) وضمير المخاطبة (أنتِ).' },
+        { id: '24-t9', num: 9, topic: 'الميزان الصرفي', question: 'في قوله ﷺ: (لا يؤمن أحدكم ..) الفعل (يؤمن) ماضيه آمَنَ ووزنه فَعَّل.', correct: false, explanation: 'خطأ؛ ماضيه (آمَنَ) وأصله (أَأْمَنَ) بوزن (أَفْعَلَ) لا (فَعَّل).' },
+        { id: '24-t10', num: 10, topic: 'الشواهد الشعرية', question: 'في قوله: "خليلي أنى تأتياني تأتيا خير نار عندها خير موقد" الشطر الثاني صحيح.', correct: false, explanation: 'خطأ؛ الشطر الثاني الصحيح هو: «أخًا غيرَ ما يرضيكما لا يحاولُ»، أما «تجد خير نار عندها خير موقد» فعجز بيت آخر للحطيئة (متى تأته تعشو...).' },
+        { id: '24-t11', num: 11, topic: 'المذكر والمؤنث', question: 'كل الكلمات الآتية من المؤنث المعنوي المجازي: يد، رأس، نار.', correct: false, explanation: 'خطأ؛ (يد) و(نار) مؤنثتان، أما (رأس) فمذكر.' },
+        { id: '24-t12', num: 12, topic: 'إعراب الجمل', question: 'قوله ﷺ: (والمهاجر من هجر..) جملة معطوفة في محل رفع.', correct: false, explanation: 'خطأ؛ جملة (المهاجر من هجر) ابتدائية استئنافية معطوفة على الجملة الابتدائية «المسلم من سلم المسلمون...» التي لا محل لها من الإعراب.' },
+        { id: '24-t13', num: 13, topic: 'إضمار (أن) وجوبًا', question: 'الفعل المضارع في قوله تعالى: (.. حتى يرجع إلينا موسى) منصوب بأن مضمرة وجوبًا.', correct: true, explanation: 'صواب؛ (حتى) هنا جارة تفيد الغاية والفعل بعدها دال على الاستقبال، فنُصب بأن مضمرة وجوبًا.' },
+        { id: '24-t14', num: 14, topic: 'جمع التكسير', question: 'كلمتا (فُلك) و(زُمَل) بضم فسكون مثالان لجمع التكسير الذي جاء فيه التغيير مقدرًا.', correct: false, explanation: 'خطأ؛ (فُلك) يكون للمفرد والجمع بلفظ واحد فتغييره مقدر، أما (زُمَل) فمفرده (زُمْلَة) بتغيير ظاهر.' },
+        { id: '24-t15', num: 15, topic: 'معاني الصيغ الصرفية', question: 'في قوله ﷺ: (وإن محمدًا رسول الله) كلمة "رسول" بمعنى مُرْسَل.', correct: true, explanation: 'صواب؛ صيغة (فَعول) في (رسول) جاءت بمعنى اسم المفعول (مُرْسَل).' }
+      ],
+      essay: {
+        id: '24-essay',
+        title: 'ثالثًا: السؤال المقالي (امتحان 2024)',
+        prompt: 'اكتب مقالًا نحويًا عن جمع الاسم الصحيح والمقصور والمنقوص والممدود جمعًا مؤنثًا سالمًا مؤيدًا إجابتك بالأمثلة كما درست.',
+        guidance: [
+          {
+            heading: 'تعريف جمع المؤنث السالم',
+            body: 'هو ما دلّ على أكثر من اثنتين بزيادة ألف وتاء (ات) على آخر مفرده المؤنث مع سلامة بناء مفرده غالبًا، ويُرفع بالضمة ويُنصب ويُجر بالكسرة.'
+          },
+          {
+            heading: '١. جمع الاسم الصحيح جمع مؤنث سالمًا',
+            body: '• إذا لم ينتهِ المفرد بتاء التأنيث: تُزاد (ات) مباشرة على آخره دون تغيير، نحو: زينب -> زينبات، هند -> هندات.\n• إذا انتهى المفرد بتاء التأنيث: تُحذف تاء التأنيث أولًا ثم تُزاد (ات)، نحو: فاطمة -> فاطمات، معلمة -> معلمات.'
+          },
+          {
+            heading: '٢. جمع الاسم المقصور جمع مؤنث سالمًا',
+            body: 'يُنظر إلى ترتيب الألف في الاسم المقصور:\n• إذا كانت الألف ثالثة: تُردّ إلى أصلها؛ فإن كان أصلها واوًا قُلبت واوًا (عصا -> عصوات)، وإن كان أصلها ياءً قُلبت ياءً (هدى -> هديات، فتى -> فتيات).\n• إذا كانت الألف رابعة فأكثر: تُقلب ياءً مطلقًا مهما كان أصلها، نحو: بشرى -> بشريات، مستشفى -> مستشفيات.'
+          },
+          {
+            heading: '٣. جمع الاسم المنقوص جمع مؤنث سالمًا',
+            body: 'يُجمع كما يُجمع الاسم الصحيح فتبقى ياؤه وتُزاد (ات)، وإن كانت محذوفة للتنوين رُدّت عند الجمع، نحو: القاضية / قاضٍ (لمؤنث) -> قاضيات، ماري -> ماريات، الساعية -> الساعيات.'
+          },
+          {
+            heading: '٤. جمع الاسم الممدود جمع مؤنث سالمًا',
+            body: 'يُنظر إلى نوع همزته عند الجمع:\n• إذا كانت همزته أصلية: تبقى كما هي وتُزاد (ات)، نحو: هناء -> هناءات، إنشاء -> إنشاءات.\n• إذا كانت همزته زائدة للتأنيث: يجب قلبها واوًا قبل زيادة (ات)، نحو: خضراء -> خضراوات، صحراء -> صحراوات.\n• إذا كانت همزته منقلبة عن أصل (واو أو ياء): يجوز فيها وجهان: بقاؤها همزة (وهو الأرجح)، أو قلبها واوًا، نحو: سماء -> سماءات أو سماوات، فداء -> فداءات أو فداوات.'
+          }
+        ]
+      }
+    };
+
+    const EXAMS = {
+      pdfQuiz: PDF_QUIZ,
+      exam2025: EXAM_2025,
+      exam2024: EXAM_2024
+    };
+
+    // =========================================================================
+    // حالة مستقلة تمامًا لكل تبويب على حدة
+    // =========================================================================
+    const STORAGE_KEY = 'nahw_sarf_three_independent_tabs_v1';
+
+    function createBlankTabState() {
+      return {
+        answers: {},
+        essayText: '',
+        essayShown: false,
+        summaryShown: false,
+        section: 'all',
+        statusFilter: 'all',
+        studyMode: false,
+        searchQuery: ''
+      };
     }
 
-    function isQuestionAnswered(q) {
-      if (q.section === 'essay') {
-        return state.essayText.trim().length > 0 || state.essayRevealed;
+    function loadAppState() {
+      const validIds = ['pdfQuiz', 'exam2025', 'exam2024'];
+      const defaults = {
+        activeExam: 'pdfQuiz',
+        tabs: {
+          pdfQuiz: createBlankTabState(),
+          exam2025: createBlankTabState(),
+          exam2024: createBlankTabState()
+        }
+      };
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const activeExam = validIds.includes(parsed.activeExam) ? parsed.activeExam : 'pdfQuiz';
+        const tabs = {};
+        for (const id of validIds) {
+          const savedTab = parsed.tabs && parsed.tabs[id] ? parsed.tabs[id] : {};
+          tabs[id] = {
+            ...createBlankTabState(),
+            ...savedTab,
+            answers: typeof savedTab.answers === 'object' && savedTab.answers !== null ? savedTab.answers : {},
+            section: ['all', 'mcq', 'tf', 'essay'].includes(savedTab.section) ? savedTab.section : 'all',
+            statusFilter: ['all', 'unanswered', 'correct', 'wrong'].includes(savedTab.statusFilter) ? savedTab.statusFilter : 'all',
+            studyMode: Boolean(savedTab.studyMode),
+            essayShown: Boolean(savedTab.essayShown),
+            summaryShown: Boolean(savedTab.summaryShown),
+            essayText: typeof savedTab.essayText === 'string' ? savedTab.essayText : '',
+            searchQuery: typeof savedTab.searchQuery === 'string' ? savedTab.searchQuery : ''
+          };
+        }
+        return { activeExam, tabs };
+      } catch (err) {
+        return defaults;
       }
-      return Object.prototype.hasOwnProperty.call(state.answers, q.id);
     }
 
-    function isObjectiveCorrect(q) {
-      if (!Object.prototype.hasOwnProperty.call(state.answers, q.id)) return null;
-      const userAns = state.answers[q.id];
-      if (q.section === 'mcq') {
-        return userAns === q.correctIndex;
+    const state = loadAppState();
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage errors
       }
-      if (q.section === 'tf') {
-        return userAns === q.correctAnswer;
-      }
-      return null;
     }
 
-    function computeStats() {
-      const objective = getAllObjectiveQuestions();
+    function getActiveExamObj() {
+      return EXAMS[state.activeExam];
+    }
+
+    function getActiveTabData() {
+      return state.tabs[state.activeExam];
+    }
+
+    function isQuestionCorrect(q, tabData) {
+      if (!Object.prototype.hasOwnProperty.call(tabData.answers, q.id)) return null;
+      return tabData.answers[q.id] === q.correct;
+    }
+
+    function calculateStats(examObj, tabData) {
+      const objQuestions = [...examObj.mcq, ...examObj.tf];
       let correct = 0;
       let wrong = 0;
-      let answeredObjective = 0;
+      let answeredObj = 0;
 
-      for (const q of objective) {
-        if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
-          answeredObjective++;
-          if (isObjectiveCorrect(q)) {
-            correct++;
-          } else {
-            wrong++;
-          }
+      for (const q of objQuestions) {
+        if (Object.prototype.hasOwnProperty.call(tabData.answers, q.id)) {
+          answeredObj++;
+          if (tabData.answers[q.id] === q.correct) correct++;
+          else wrong++;
         }
       }
 
-      const essayAnswered = state.essayText.trim().length > 0 || state.essayRevealed;
-      const totalAnswered = answeredObjective + (essayAnswered ? 1 : 0);
-      const totalQuestions = objective.length + 1; // 41
-      const progressPercent = Math.round((totalAnswered / totalQuestions) * 100);
+      const essayCompleted = tabData.essayText.trim().length > 0 || tabData.essayShown;
+      const totalAnswered = answeredObj + (essayCompleted ? 1 : 0);
+      const totalItems = objQuestions.length + 1;
+      const percent = Math.round((totalAnswered / totalItems) * 100);
 
       return {
         score: correct,
-        maxScore: objective.length, // 40
+        maxScore: objQuestions.length,
         correct,
         wrong,
-        answeredObjective,
-        essayAnswered,
+        unansweredObj: objQuestions.length - answeredObj,
+        answeredObj,
         totalAnswered,
-        totalQuestions,
-        progressPercent
+        totalItems,
+        percent
       };
     }
 
-    // =========================================================================
-    // 4. عرض التنبيهات (Toast) بدون alert
-    // =========================================================================
+    function getGradeBadge(pct) {
+      if (pct >= 90) return { label: 'ممتاز', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' };
+      if (pct >= 80) return { label: 'جيد جدًا', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/40' };
+      if (pct >= 65) return { label: 'جيد', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/40' };
+      if (pct >= 50) return { label: 'مقبول', cls: 'bg-orange-500/20 text-orange-300 border-orange-400/40' };
+      return { label: 'يحتاج مراجعة', cls: 'bg-rose-500/20 text-rose-300 border-rose-400/40' };
+    }
+
     let toastTimeout = null;
-    function showToast(message) {
-      const banner = document.getElementById('toastBanner');
-      const msgEl = document.getElementById('toastMessage');
-      msgEl.textContent = message;
-      banner.classList.remove('hidden');
+    function notify(text) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = text;
+      el.classList.remove('hidden');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 2600);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     // =========================================================================
-    // 5. تحديث شريط التقدم والإحصائيات
+    // الرسم والتحديث لكل تبويب بشكل مستقل
     // =========================================================================
-    function updateHeaderStats() {
-      const stats = computeStats();
-      document.getElementById('scoreDisplay').textContent = stats.score;
-      document.getElementById('maxScoreDisplay').textContent = stats.maxScore;
-      document.getElementById('correctCountDisplay').textContent = stats.correct;
-      document.getElementById('wrongCountDisplay').textContent = stats.wrong;
-      document.getElementById('answeredCountDisplay').textContent = stats.totalAnswered;
-      document.getElementById('totalQuestionsCountDisplay').textContent = stats.totalQuestions;
-      document.getElementById('progressPercentText').textContent = `نسبة التقدم: ${stats.progressPercent}% (${stats.totalAnswered} من ${stats.totalQuestions})`;
-      document.getElementById('progressBarFill').style.width = `${stats.progressPercent}%`;
+    function renderHeader() {
+      const examObj = getActiveExamObj();
+      const tabData = getActiveTabData();
+      const stats = calculateStats(examObj, tabData);
+
+      document.getElementById('examMetaText').textContent = examObj.meta;
+
+      const sPdf = calculateStats(PDF_QUIZ, state.tabs.pdfQuiz);
+      const s25 = calculateStats(EXAM_2025, state.tabs.exam2025);
+      const s24 = calculateStats(EXAM_2024, state.tabs.exam2024);
+
+      document.getElementById('badgePdf').textContent = `درجتك: ${sPdf.score}/${sPdf.maxScore} • ${sPdf.percent}%`;
+      document.getElementById('badge2025').textContent = `درجتك: ${s25.score}/${s25.maxScore} • ${s25.percent}%`;
+      document.getElementById('badge2024').textContent = `درجتك: ${s24.score}/${s24.maxScore} • ${s24.percent}%`;
+
+      const tPdf = document.getElementById('tabPdf');
+      const t25 = document.getElementById('tab2025');
+      const t24 = document.getElementById('tab2024');
+
+      tPdf.className = state.activeExam === 'pdfQuiz'
+        ? 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-gradient-to-br from-violet-500/20 via-elevated to-card border-violet-400 shadow-lg shadow-violet-500/10'
+        : 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-elevated/45 hover:bg-elevated border-slate-700/80';
+
+      t25.className = state.activeExam === 'exam2025'
+        ? 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-gradient-to-br from-amber-500/20 via-elevated to-card border-amber-400 shadow-lg shadow-amber-500/10'
+        : 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-elevated/45 hover:bg-elevated border-slate-700/80';
+
+      t24.className = state.activeExam === 'exam2024'
+        ? 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-gradient-to-br from-emerald-500/20 via-elevated to-card border-emerald-400 shadow-lg shadow-emerald-500/10'
+        : 'exam-tab text-right p-4 sm:p-5 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 bg-elevated/45 hover:bg-elevated border-slate-700/80';
+
+      document.getElementById('scoreVal').textContent = stats.score;
+      document.getElementById('maxScoreVal').textContent = stats.maxScore;
+      document.getElementById('correctVal').textContent = stats.correct;
+      document.getElementById('wrongVal').textContent = stats.wrong;
+      document.getElementById('answeredVal').textContent = stats.totalAnswered;
+      document.getElementById('totalVal').textContent = stats.totalItems;
+      document.getElementById('progressLabel').textContent = `إنجاز هذا التبويب: ${stats.percent}% (${stats.totalAnswered}/${stats.totalItems})`;
+      document.getElementById('progressBar').style.width = `${stats.percent}%`;
+
+      document.getElementById('modeIcon').textContent = tabData.studyMode ? '📖' : '📝';
+      document.getElementById('modeLabel').textContent = tabData.studyMode
+        ? 'وضع المذاكرة السريعة (الإجابات ظاهرة)'
+        : 'وضع الاختبار التفاعلي';
+
+      document.getElementById('searchInput').value = tabData.searchQuery;
+
+      const sections = [
+        { key: 'all', title: 'الكل', count: stats.totalItems },
+        { key: 'mcq', title: 'اختيار من متعدد', count: examObj.mcq.length },
+        { key: 'tf', title: 'صح وخطأ', count: examObj.tf.length },
+        { key: 'essay', title: 'مقالي وشواهد', count: 1 }
+      ];
+
+      document.querySelectorAll('.sec-btn').forEach((btn) => {
+        const info = sections.find((s) => s.key === btn.dataset.section);
+        const isCurrent = tabData.section === info.key;
+        btn.className = isCurrent
+          ? 'sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-black transition border flex items-center justify-between gap-2 cursor-pointer bg-amber-400 text-slate-950 border-amber-300 shadow-md'
+          : 'sec-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-card text-slate-200 border-slate-800 hover:border-amber-400/40';
+        btn.innerHTML = `
+          <span>${info.title}</span>
+          <span class="px-2 py-0.5 rounded-lg text-xs ${isCurrent ? 'bg-slate-950/20 text-slate-950' : 'bg-elevated text-amber-300'}">${info.count}</span>
+        `;
+      });
+
+      document.querySelectorAll('.status-btn').forEach((btn) => {
+        const isCurrent = tabData.statusFilter === btn.dataset.status;
+        btn.className = isCurrent
+          ? 'status-btn px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer border bg-amber-500/25 text-amber-300 border-amber-400/50'
+          : 'status-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border bg-elevated text-slate-300 border-slate-700 hover:border-amber-400/40';
+      });
     }
 
-    // =========================================================================
-    // 6. بناء بطاقات الأسئلة
-    // =========================================================================
-    function createMcqCard(q) {
-      const userAns = state.answers[q.id];
-      const hasAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
-      const isCorrect = hasAnswered ? userAns === q.correctIndex : null;
-      const showFeedback = hasAnswered || !state.hideAnswersUntilAnswered;
-
-      const card = document.createElement('article');
-      card.className = `rounded-3xl bg-slateCard/95 border p-5 sm:p-7 shadow-xl transition animate-fade-up ${
-        hasAnswered
-          ? isCorrect
-            ? 'border-emerald-500/45'
-            : 'border-rose-500/45'
-          : 'border-slate-800 hover:border-slate-700'
-      }`;
-
-      const badgeStatus = hasAnswered
-        ? isCorrect
-          ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">إجابة صحيحة ✓</span>`
-          : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">إجابة خاطئة ✕</span>`
-        : `<span class="px-3 py-1 rounded-full bg-slateElevated text-slate-400 border border-slate-700 text-xs font-semibold">لم يُجب بعد</span>`;
-
-      const optionLetters = ['أ', 'ب', 'ج', 'د'];
-      const optionsHtml = q.options
-        .map((optText, idx) => {
-          const isSelected = hasAnswered && userAns === idx;
-          const isRightOption = idx === q.correctIndex;
-
-          let btnStyle = 'bg-slateElevated/80 hover:bg-slate-700/70 border-slate-700/80 text-slate-200';
-          let tagBadge = '';
-
-          if (showFeedback) {
-            if (isRightOption) {
-              btnStyle = 'bg-emerald-500/15 border-emerald-400 text-emerald-200 font-bold ring-1 ring-emerald-400/40';
-              tagBadge = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-500/25 text-emerald-300">الإجابة الصحيحة ✓</span>`;
-            } else if (isSelected && !isRightOption) {
-              btnStyle = 'bg-rose-500/15 border-rose-400 text-rose-200 font-semibold';
-              tagBadge = `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-rose-500/25 text-rose-300">اختيارك ✕</span>`;
-            }
-          } else if (isSelected) {
-            btnStyle = 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold';
-          }
-
-          return `
-            <button
-              type="button"
-              data-mcq-id="${q.id}"
-              data-option-index="${idx}"
-              class="mcq-option-btn w-full text-right p-3.5 sm:p-4 rounded-2xl border transition flex items-start sm:items-center justify-between gap-3 cursor-pointer ${btnStyle}"
-            >
-              <div class="flex items-start sm:items-center gap-3">
-                <span class="w-7 h-7 shrink-0 rounded-xl bg-slate-900/80 border border-slate-600/60 flex items-center justify-center text-xs font-extrabold text-amber-300">
-                  ${optionLetters[idx]}
-                </span>
-                <span class="text-sm sm:text-base leading-relaxed">${optText}</span>
-              </div>
-              ${tagBadge ? `<div class="shrink-0">${tagBadge}</div>` : ''}
-            </button>
-          `;
-        })
-        .join('');
-
-      const explanationHtml = showFeedback
-        ? `
-          <div class="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-slate-200 text-xs sm:text-sm leading-relaxed">
-            <div class="font-extrabold text-amber-300 mb-1 flex items-center gap-1.5">
-              <span>💡</span>
-              <span>الشرح والتوضيح من المقرر:</span>
-            </div>
-            <p>${q.explanation}</p>
-          </div>
-        `
-        : '';
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/30 text-xs font-extrabold">
-              اختيار من متعدد • سؤال ${q.num} من 30
-            </span>
-            <span class="px-2.5 py-1 rounded-xl bg-slateElevated text-slate-300 text-xs font-semibold">
-              ${q.topic}
-            </span>
-          </div>
-          ${badgeStatus}
-        </div>
-
-        <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4">
-          ${q.question}
-        </h3>
-
-        <div class="space-y-2.5">
-          ${optionsHtml}
-        </div>
-
-        ${explanationHtml}
-      `;
-
-      return card;
-    }
-
-    function createTfCard(q) {
-      const hasAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
-      const userAns = hasAnswered ? state.answers[q.id] : null;
-      const isCorrect = hasAnswered ? userAns === q.correctAnswer : null;
-      const showFeedback = hasAnswered || !state.hideAnswersUntilAnswered;
-
-      const card = document.createElement('article');
-      card.className = `rounded-3xl bg-slateCard/95 border p-5 sm:p-7 shadow-xl transition animate-fade-up ${
-        hasAnswered
-          ? isCorrect
-            ? 'border-emerald-500/45'
-            : 'border-rose-500/45'
-          : 'border-slate-800 hover:border-slate-700'
-      }`;
-
-      const badgeStatus = hasAnswered
-        ? isCorrect
-          ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">إجابة صحيحة ✓</span>`
-          : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">إجابة خاطئة ✕</span>`
-        : `<span class="px-3 py-1 rounded-full bg-slateElevated text-slate-400 border border-slate-700 text-xs font-semibold">لم يُجب بعد</span>`;
-
-      const getTfButtonClass = (val) => {
-        const isSelected = hasAnswered && userAns === val;
-        const isRight = q.correctAnswer === val;
-        if (showFeedback) {
-          if (isRight) {
-            return 'bg-emerald-500/15 border-emerald-400 text-emerald-200 font-extrabold ring-1 ring-emerald-400/40';
-          }
-          if (isSelected && !isRight) {
-            return 'bg-rose-500/15 border-rose-400 text-rose-200 font-bold';
-          }
-        } else if (isSelected) {
-          return 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold';
-        }
-        return 'bg-slateElevated/80 hover:bg-slate-700/70 border-slate-700 text-slate-200 font-bold';
-      };
-
-      const explanationHtml = showFeedback
-        ? `
-          <div class="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-slate-200 text-xs sm:text-sm leading-relaxed">
-            <div class="font-extrabold text-amber-300 mb-1 flex items-center gap-1.5">
-              <span>💡</span>
-              <span>التصويب والشرح من المقرر (الحكم: ${q.correctAnswer ? 'صواب' : 'خطأ'}):</span>
-            </div>
-            <p>${q.explanation}</p>
-          </div>
-        `
-        : '';
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 text-xs font-extrabold">
-              صح وخطأ • عبارة ${q.num} من 10
-            </span>
-            <span class="px-2.5 py-1 rounded-xl bg-slateElevated text-slate-300 text-xs font-semibold">
-              ${q.topic}
-            </span>
-          </div>
-          ${badgeStatus}
-        </div>
-
-        <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4">
-          ${q.question}
-        </h3>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            data-tf-id="${q.id}"
-            data-tf-value="true"
-            class="tf-option-btn py-3.5 px-4 rounded-2xl border text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer ${getTfButtonClass(true)}"
-          >
-            <span>صواب</span>
-            <span>✓</span>
-          </button>
-
-          <button
-            type="button"
-            data-tf-id="${q.id}"
-            data-tf-value="false"
-            class="tf-option-btn py-3.5 px-4 rounded-2xl border text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer ${getTfButtonClass(false)}"
-          >
-            <span>خطأ</span>
-            <span>✕</span>
-          </button>
-        </div>
-
-        ${explanationHtml}
-      `;
-
-      return card;
-    }
-
-    function createEssayCard() {
-      const card = document.createElement('article');
-      card.className = 'rounded-3xl bg-slateCard/95 border border-amber-500/35 p-5 sm:p-8 shadow-2xl animate-fade-up';
-
-      const modelSectionsHtml = ESSAY_QUESTION.modelAnswer
-        .map(
-          (part) => `
-            <div class="p-4 rounded-2xl bg-slate-900/75 border border-slate-700/80">
-              <h4 class="font-extrabold text-amber-300 text-sm sm:text-base mb-1.5">${part.title}</h4>
-              <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">${part.text}</p>
-            </div>
-          `
-        )
-        .join('');
-
-      const shouldShowModel = state.essayRevealed || !state.hideAnswersUntilAnswered;
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-3 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold">
-              السؤال المقالي التحليلي
-            </span>
-            <span class="px-2.5 py-1 rounded-xl bg-slateElevated text-slate-300 text-xs font-semibold">
-              ${ESSAY_QUESTION.topic}
-            </span>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
-            تقييم ذاتي ومقارنة نموذجية
-          </span>
-        </div>
-
-        <h3 class="text-base sm:text-xl font-extrabold text-white leading-relaxed whitespace-pre-line mb-5">
-          ${ESSAY_QUESTION.prompt}
-        </h3>
-
-        <div class="mb-4">
-          <label for="essayTextarea" class="block text-xs sm:text-sm font-bold text-slate-300 mb-2">
-            اكتب مسودة إجابتك هنا للمقارنة بالإجابة النموذجية من المقرر:
-          </label>
-          <textarea
-            id="essayTextarea"
-            rows="6"
-            placeholder="اكتب إجابتك حول مواضع اقتران جواب الشرط بالفاء، وإذا الفجائية وحذف الفاء، والفرق الإعرابي للمضارع المقترن بالواو أو الفاء..."
-            class="w-full rounded-2xl bg-slate-950/80 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 outline-none p-4 text-sm sm:text-base text-slate-100 placeholder:text-slate-500 leading-relaxed transition"
-          >${state.essayText}</textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <button
-            id="toggleEssayModelBtn"
-            type="button"
-            class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md shadow-amber-500/15"
-          >
-            ${shouldShowModel ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية ومقارنة إجابتك'}
-          </button>
-
-          <button
-            id="clearEssayBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-2xl bg-slateElevated hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm border border-slate-700 transition cursor-pointer"
-          >
-            مسح النص المكتوب
-          </button>
-        </div>
-
-        ${
-          shouldShowModel
-            ? `
-              <div class="mt-6 pt-6 border-t border-slate-800 space-y-3 animate-fade-up">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                  <span class="text-sm sm:text-base font-extrabold text-emerald-300">
-                    ✦ الإجابة النموذجية المعتمدة من «النحو والصرف النظري»
-                  </span>
-                </div>
-                ${modelSectionsHtml}
-              </div>
-            `
-            : ''
-        }
-      `;
-
-      return card;
-    }
-
-    // =========================================================================
-    // 7. فلترة وعرض الأسئلة حسب التبويب والفلتر
-    // =========================================================================
-    function matchesCurrentFilter(q) {
-      if (state.filter === 'all') return true;
-      if (q.section === 'essay') {
-        if (state.filter === 'unanswered') return !isQuestionAnswered(q);
-        return true;
+    function passesFilters(q, isEssay, tabData) {
+      const term = tabData.searchQuery.trim();
+      if (term) {
+        const haystack = isEssay
+          ? `${q.title} ${q.prompt}`
+          : `${q.question} ${q.topic} ${(q.options || []).join(' ')} ${q.explanation || ''}`;
+        if (!haystack.includes(term)) return false;
       }
-      const answered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
-      if (state.filter === 'unanswered') return !answered;
-      if (state.filter === 'correct') return answered && isObjectiveCorrect(q) === true;
-      if (state.filter === 'incorrect') return answered && isObjectiveCorrect(q) === false;
+
+      if (tabData.statusFilter === 'all') return true;
+      if (isEssay) {
+        const done = tabData.essayText.trim().length > 0 || tabData.essayShown;
+        return tabData.statusFilter === 'unanswered' ? !done : true;
+      }
+
+      const answered = Object.prototype.hasOwnProperty.call(tabData.answers, q.id);
+      if (tabData.statusFilter === 'unanswered') return !answered;
+      if (tabData.statusFilter === 'correct') return answered && isQuestionCorrect(q, tabData) === true;
+      if (tabData.statusFilter === 'wrong') return answered && isQuestionCorrect(q, tabData) === false;
       return true;
     }
 
     function renderQuestions() {
+      const examObj = getActiveExamObj();
+      const tabData = getActiveTabData();
       const container = document.getElementById('questionsContainer');
       container.innerHTML = '';
 
-      const sectionHeading = (title, subtitle) => {
-        const div = document.createElement('div');
-        div.className = 'pt-2 pb-1 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 border-b border-slate-800/90';
-        div.innerHTML = `
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-300">${title}</h2>
-            <p class="text-xs sm:text-sm text-slate-400">${subtitle}</p>
-          </div>
-        `;
-        return div;
-      };
-
+      const letters = ['A', 'B', 'C', 'D'];
       let renderedCount = 0;
 
-      if (state.activeTab === 'all' || state.activeTab === 'mcq') {
-        const filteredMcq = MCQ_QUESTIONS.filter(matchesCurrentFilter);
+      // 1. Multiple Choice Questions
+      if (tabData.section === 'all' || tabData.section === 'mcq') {
+        const filteredMcq = examObj.mcq.filter((q) => passesFilters(q, false, tabData));
         if (filteredMcq.length > 0) {
-          container.appendChild(sectionHeading('أولًا: أسئلة الاختيار من متعدد (30 سؤالًا)', 'اختر الإجابة الأدق وفق قواعد النحو والصرف الواردة في المقرر'));
+          const header = document.createElement('div');
+          header.className = 'pt-2 pb-1.5 border-b border-slate-800 flex items-center justify-between';
+          header.innerHTML = `
+            <h2 class="text-xl sm:text-2xl font-black text-amber-300">أولًا: أسئلة الاختيار من متعدد (${examObj.mcq.length} سؤالًا)</h2>
+            <span class="text-xs text-slate-400 font-bold">ظاهر: ${filteredMcq.length}</span>
+          `;
+          container.appendChild(header);
+
           for (const q of filteredMcq) {
-            container.appendChild(createMcqCard(q));
             renderedCount++;
+            const answered = Object.prototype.hasOwnProperty.call(tabData.answers, q.id);
+            const selectedIdx = answered ? tabData.answers[q.id] : null;
+            const correctFlag = answered ? selectedIdx === q.correct : null;
+            const reveal = answered || tabData.studyMode;
+
+            const card = document.createElement('article');
+            card.className = `rounded-3xl bg-card/95 border p-5 sm:p-7 shadow-xl transition fade-in ${
+              answered ? (correctFlag ? 'border-emerald-500/45' : 'border-rose-500/45') : 'border-slate-800'
+            }`;
+
+            const badge = answered
+              ? correctFlag
+                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">إجابة صحيحة ✓</span>`
+                : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">إجابة خاطئة ✕</span>`
+              : `<span class="px-3 py-1 rounded-full bg-elevated text-slate-400 border border-slate-700 text-xs font-semibold">غير محلول</span>`;
+
+            const optionsHtml = q.options.map((opt, idx) => {
+              const isSelected = answered && selectedIdx === idx;
+              const isRightOpt = idx === q.correct;
+              let btnStyle = 'bg-elevated/80 hover:bg-slate-700/75 border-slate-700 text-slate-200';
+              let rightBadge = '';
+
+              if (reveal) {
+                if (isRightOpt) {
+                  btnStyle = 'bg-emerald-500/15 border-emerald-400 text-emerald-200 font-bold ring-1 ring-emerald-400/40';
+                  rightBadge = `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/25 text-emerald-300">الإجابة الصحيحة ✓</span>`;
+                } else if (isSelected) {
+                  btnStyle = 'bg-rose-500/15 border-rose-400 text-rose-200';
+                  rightBadge = `<span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-300">اختيارك ✕</span>`;
+                }
+              } else if (isSelected) {
+                btnStyle = 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold';
+              }
+
+              return `
+                <button
+                  type="button"
+                  data-qid="${q.id}"
+                  data-opt="${idx}"
+                  class="mcq-opt-btn w-full text-right p-3.5 sm:p-4 rounded-2xl border transition flex items-center justify-between gap-3 cursor-pointer ${btnStyle}"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-slate-950/75 border border-slate-700/80 flex items-center justify-center text-xs font-black text-amber-300 shrink-0">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base leading-relaxed verse-font">${opt}</span>
+                  </div>
+                  ${rightBadge ? `<span class="shrink-0">${rightBadge}</span>` : ''}
+                </button>
+              `;
+            }).join('');
+
+            card.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/30 text-xs font-black">سؤال ${q.num} من ${examObj.mcq.length}</span>
+                  <span class="px-2.5 py-1 rounded-xl bg-elevated text-slate-300 text-xs font-semibold">${q.topic}</span>
+                </div>
+                ${badge}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4 verse-font">${q.question}</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${reveal ? `
+                <div class="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <strong class="text-amber-300 block mb-1">💡 القاعدة والتوجيه النحوي/الصرفي:</strong>
+                  ${q.explanation}
+                </div>
+              ` : ''}
+            `;
+            container.appendChild(card);
           }
         }
       }
 
-      if (state.activeTab === 'all' || state.activeTab === 'tf') {
-        const filteredTf = TF_QUESTIONS.filter(matchesCurrentFilter);
+      // 2. True / False Questions
+      if (tabData.section === 'all' || tabData.section === 'tf') {
+        const filteredTf = examObj.tf.filter((q) => passesFilters(q, false, tabData));
         if (filteredTf.length > 0) {
-          container.appendChild(sectionHeading('ثانيًا: أسئلة صح وخطأ (10 أسئلة)', 'تحقق من صحة العبارة أو خطئها مع الانتباه للدقائق والتنبيهات'));
+          const header = document.createElement('div');
+          header.className = 'pt-4 pb-1.5 border-b border-slate-800 flex items-center justify-between';
+          header.innerHTML = `
+            <h2 class="text-xl sm:text-2xl font-black text-sky-300">ثانيًا: أسئلة الصواب والخطأ (${examObj.tf.length} سؤالًا)</h2>
+            <span class="text-xs text-slate-400 font-bold">ظاهر: ${filteredTf.length}</span>
+          `;
+          container.appendChild(header);
+
           for (const q of filteredTf) {
-            container.appendChild(createTfCard(q));
             renderedCount++;
+            const answered = Object.prototype.hasOwnProperty.call(tabData.answers, q.id);
+            const selectedVal = answered ? tabData.answers[q.id] : null;
+            const correctFlag = answered ? selectedVal === q.correct : null;
+            const reveal = answered || tabData.studyMode;
+
+            const card = document.createElement('article');
+            card.className = `rounded-3xl bg-card/95 border p-5 sm:p-7 shadow-xl transition fade-in ${
+              answered ? (correctFlag ? 'border-emerald-500/45' : 'border-rose-500/45') : 'border-slate-800'
+            }`;
+
+            const badge = answered
+              ? correctFlag
+                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">إجابة صحيحة ✓</span>`
+                : `<span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">إجابة خاطئة ✕</span>`
+              : `<span class="px-3 py-1 rounded-full bg-elevated text-slate-400 border border-slate-700 text-xs font-semibold">غير محلول</span>`;
+
+            const tfBtnClass = (boolVal) => {
+              const chosen = answered && selectedVal === boolVal;
+              const isTrueOption = q.correct === boolVal;
+              if (reveal) {
+                if (isTrueOption) return 'bg-emerald-500/15 border-emerald-400 text-emerald-200 font-extrabold ring-1 ring-emerald-400/40';
+                if (chosen) return 'bg-rose-500/15 border-rose-400 text-rose-200 font-bold';
+              } else if (chosen) {
+                return 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold';
+              }
+              return 'bg-elevated/80 hover:bg-slate-700/75 border-slate-700 text-slate-200 font-bold';
+            };
+
+            card.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 text-xs font-black">عبارة ${q.num} من ${examObj.tf.length}</span>
+                  <span class="px-2.5 py-1 rounded-xl bg-elevated text-slate-300 text-xs font-semibold">${q.topic}</span>
+                </div>
+                ${badge}
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4 verse-font">${q.question}</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-tfid="${q.id}" data-tfval="true" class="tf-opt-btn py-3.5 px-4 rounded-2xl border text-sm sm:text-base transition cursor-pointer ${tfBtnClass(true)}">
+                  صواب (✓)
+                </button>
+                <button type="button" data-tfid="${q.id}" data-tfval="false" class="tf-opt-btn py-3.5 px-4 rounded-2xl border text-sm sm:text-base transition cursor-pointer ${tfBtnClass(false)}">
+                  خطأ (✕)
+                </button>
+              </div>
+              ${reveal ? `
+                <div class="mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  <strong class="text-amber-300 block mb-1">💡 التوضيح (الحكم الصحيح: ${q.correct ? 'صواب ✓' : 'خطأ ✕'}):</strong>
+                  ${q.explanation}
+                </div>
+              ` : ''}
+            `;
+            container.appendChild(card);
           }
         }
       }
 
-      if (state.activeTab === 'all' || state.activeTab === 'essay') {
-        if (matchesCurrentFilter(ESSAY_QUESTION)) {
-          container.appendChild(sectionHeading('ثالثًا: السؤال المقالي التحليلي', 'اكتب إجابتك ثم قارنها بالإجابة النموذجية التفصيلية'));
-          container.appendChild(createEssayCard());
+      // 3. Essay Question
+      if (tabData.section === 'all' || tabData.section === 'essay') {
+        if (passesFilters(examObj.essay, true, tabData)) {
           renderedCount++;
+          const header = document.createElement('div');
+          header.className = 'pt-4 pb-1.5 border-b border-slate-800';
+          header.innerHTML = `<h2 class="text-xl sm:text-2xl font-black text-emerald-300">${examObj.essay.title}</h2>`;
+          container.appendChild(header);
+
+          const showAnswer = tabData.essayShown || tabData.studyMode;
+          const modelHtml = examObj.essay.guidance.map((block) => `
+            <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-700/80">
+              <h4 class="font-extrabold text-amber-300 text-sm sm:text-base mb-1.5">${block.heading}</h4>
+              <p class="text-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-line">${block.body}</p>
+            </div>
+          `).join('');
+
+          const card = document.createElement('article');
+          card.className = 'rounded-3xl bg-card/95 border border-amber-500/35 p-5 sm:p-8 shadow-2xl fade-in';
+          card.innerHTML = `
+            <h3 class="text-base sm:text-xl font-extrabold text-white leading-relaxed whitespace-pre-line mb-5 verse-font">${examObj.essay.prompt}</h3>
+            <label for="essayTextarea" class="block text-xs sm:text-sm font-bold text-slate-300 mb-2">اكتب إجابتك للتدريب (يتم الحفظ تلقائيًا في هذا التبويب):</label>
+            <textarea
+              id="essayTextarea"
+              rows="6"
+              placeholder="اكتب إجابتك هنا..."
+              class="w-full rounded-2xl bg-slate-950/85 border border-slate-700 focus:border-amber-400 outline-none p-4 text-sm sm:text-base text-slate-100 leading-relaxed mb-4"
+            >${tabData.essayText}</textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="toggleModelEssayBtn" class="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm transition cursor-pointer">
+                ${showAnswer ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية'}
+              </button>
+              <button type="button" id="clearEssayTextBtn" class="px-4 py-2.5 rounded-2xl bg-elevated hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm border border-slate-700 transition cursor-pointer">
+                مسح النص
+              </button>
+            </div>
+            ${showAnswer ? `
+              <div class="mt-6 pt-6 border-t border-slate-800 space-y-3 fade-in">
+                <h4 class="text-sm sm:text-base font-black text-emerald-300">✓ الإجابة النموذجية والشرح النحوي:</h4>
+                ${modelHtml}
+              </div>
+            ` : ''}
+          `;
+          container.appendChild(card);
         }
       }
 
       if (renderedCount === 0) {
         const emptyBox = document.createElement('div');
-        emptyBox.className = 'rounded-3xl bg-slateCard border border-slate-800 p-10 text-center';
+        emptyBox.className = 'rounded-3xl bg-card border border-slate-800 p-10 text-center';
         emptyBox.innerHTML = `
-          <div class="text-3xl mb-3">🔎</div>
-          <h3 class="text-lg font-bold text-white mb-1">لا توجد أسئلة مطابقة لهذا الفلتر حاليًا</h3>
-          <p class="text-slate-400 text-sm mb-4">جرّب تغيير الفلتر إلى «الكل» أو الانتقال إلى قسم آخر.</p>
-          <button
-            type="button"
-            id="resetFilterEmptyBtn"
-            class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer"
-          >
-            إظهار جميع الأسئلة
-          </button>
+          <p class="text-slate-300 font-bold mb-3">لا توجد أسئلة مطابقة لخيارات البحث أو التصفية الحالية في هذا التبويب.</p>
+          <button type="button" id="clearAllFiltersBtn" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer">إعادة ضبط التصفية</button>
         `;
         container.appendChild(emptyBox);
       }
 
-      attachDynamicListeners();
-      updateHeaderStats();
-      updateTabAndFilterStyles();
+      attachQuestionListeners();
     }
 
-    // =========================================================================
-    // 8. تقرير النتيجة النهائية
-    // =========================================================================
-    function renderSummaryReport() {
-      const summarySection = document.getElementById('summarySection');
-      const summaryContent = document.getElementById('summaryContent');
+    function renderSummary() {
+      const examObj = getActiveExamObj();
+      const tabData = getActiveTabData();
+      const panel = document.getElementById('summaryPanel');
 
-      if (!state.summaryVisible) {
-        summarySection.classList.add('hidden');
+      if (!tabData.summaryShown) {
+        panel.classList.add('hidden');
         return;
       }
 
-      summarySection.classList.remove('hidden');
+      panel.classList.remove('hidden');
+      document.getElementById('summaryTitle').textContent = examObj.title;
 
-      const stats = computeStats();
-      const mcqCorrect = MCQ_QUESTIONS.filter((q) => isObjectiveCorrect(q) === true).length;
-      const tfCorrect = TF_QUESTIONS.filter((q) => isObjectiveCorrect(q) === true).length;
-      const accuracy = stats.answeredObjective > 0
-        ? Math.round((stats.correct / stats.answeredObjective) * 100)
-        : 0;
+      const stats = calculateStats(examObj, tabData);
+      const mcqCorrect = examObj.mcq.filter((q) => isQuestionCorrect(q, tabData) === true).length;
+      const tfCorrect = examObj.tf.filter((q) => isQuestionCorrect(q, tabData) === true).length;
+      const pct = stats.maxScore > 0 ? Math.round((stats.score / stats.maxScore) * 100) : 0;
+      const grade = getGradeBadge(pct);
 
-      let rankMessage = 'بداية طيبة، راجع الشروحات المرفقة بكل سؤال لتثبيت القواعد.';
-      if (accuracy >= 90 && stats.answeredObjective >= 20) {
-        rankMessage = 'ممتاز جدًا! إتقان لافت لدقائق النحو والصرف ومسائلهما الدقيقة.';
-      } else if (accuracy >= 75 && stats.answeredObjective >= 10) {
-        rankMessage = 'جيد جدًا! مستوى متقدم، وبمراجعة الأخطاء القليلة ستبلغ التمام.';
-      } else if (accuracy >= 50) {
-        rankMessage = 'مستوى متوسط؛ أعد قراءة الملاحيظ والتنبيهات في المقرر ثم أعد المحاولة.';
-      }
-
-      summaryContent.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80">
-            <div class="text-xs text-slate-400 font-semibold mb-1">الدرجة الموضوعية الكلية</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">${stats.score} <span class="text-base text-slate-400">/ ${stats.maxScore}</span></div>
+      document.getElementById('summaryContent').innerHTML = `
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 mb-5">
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 mb-1">الدرجة الموضوعية</div>
+            <div class="text-2xl font-black text-amber-400">${stats.score} <span class="text-sm text-slate-400">/ ${stats.maxScore}</span></div>
           </div>
-
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80">
-            <div class="text-xs text-slate-400 font-semibold mb-1">دقة الإجابات المُجابة</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">${accuracy}%</div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 mb-1">النسبة المئوية</div>
+            <div class="text-2xl font-black text-white">${pct}%</div>
           </div>
-
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80">
-            <div class="text-xs text-slate-400 font-semibold mb-1">الاختيار من متعدد</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-white">${mcqCorrect} <span class="text-base text-slate-400">/ 30</span></div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 mb-1">التقدير العام</div>
+            <span class="inline-block px-3 py-1 rounded-xl border text-sm font-black ${grade.cls}">${grade.label}</span>
           </div>
-
-          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80">
-            <div class="text-xs text-slate-400 font-semibold mb-1">صح وخطأ</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-sky-300">${tfCorrect} <span class="text-base text-slate-400">/ 10</span></div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 mb-1">الاختيار من متعدد</div>
+            <div class="text-2xl font-black text-amber-300">${mcqCorrect} <span class="text-sm text-slate-400">/ ${examObj.mcq.length}</span></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-700/80">
+            <div class="text-xs text-slate-400 mb-1">صح وخطأ</div>
+            <div class="text-2xl font-black text-sky-300">${tfCorrect} <span class="text-sm text-slate-400">/ ${examObj.tf.length}</span></div>
           </div>
         </div>
-
-        <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs sm:text-sm text-slate-200">
           <div>
-            <div class="text-sm font-extrabold text-amber-300 mb-1">تقدير الأداء والتوجيه:</div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${rankMessage}</p>
-            <p class="text-xs text-slate-400 mt-1">
-              السؤال المقالي: ${stats.essayAnswered ? 'تم التفاعل معه / الاطلاع على النموذج' : 'لم يتم إدخال نص أو عرض النموذج بعد'} • إجمالي الأسئلة المُجابة: ${stats.totalAnswered} من ${stats.totalQuestions}.
-            </p>
+            صحيح: <strong class="text-emerald-300">${stats.correct}</strong> • خطأ: <strong class="text-rose-300">${stats.wrong}</strong> • غير محلول: <strong class="text-slate-300">${stats.unansweredObj}</strong>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${
-              stats.wrong > 0
-                ? `<button type="button" id="reviewWrongBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">مراجعة الأخطاء (${stats.wrong})</button>`
-                : ''
-            }
-            <button type="button" id="summaryRestartBtn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer">
-              إعادة الاختبار ↻
-            </button>
+          <div class="flex items-center gap-2">
+            ${stats.wrong > 0 ? `<button type="button" id="reviewWrongBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold cursor-pointer">مراجعة الأخطاء (${stats.wrong})</button>` : ''}
+            <button type="button" id="retryFromSummaryBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black cursor-pointer">إعادة تعيين هذا التبويب ↻</button>
           </div>
         </div>
       `;
 
-      const reviewWrongBtn = document.getElementById('reviewWrongBtn');
-      if (reviewWrongBtn) {
-        reviewWrongBtn.addEventListener('click', () => {
-          state.filter = 'incorrect';
-          state.summaryVisible = false;
-          renderSummaryReport();
-          renderQuestions();
-          showToast('تم عرض الأسئلة التي أخطأت فيها للمراجعة');
+      const revBtn = document.getElementById('reviewWrongBtn');
+      if (revBtn) {
+        revBtn.addEventListener('click', () => {
+          tabData.statusFilter = 'wrong';
+          tabData.summaryShown = false;
+          saveAppState();
+          renderAll();
         });
       }
-
-      const summaryRestartBtn = document.getElementById('summaryRestartBtn');
-      if (summaryRestartBtn) {
-        summaryRestartBtn.addEventListener('click', restartQuiz);
-      }
+      const retBtn = document.getElementById('retryFromSummaryBtn');
+      if (retBtn) retBtn.addEventListener('click', resetActiveTab);
     }
 
-    // =========================================================================
-    // 9. إدارة الأحداث وتحديث واجهة الأزرار
-    // =========================================================================
-    function updateTabAndFilterStyles() {
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        btn.className = isActive
-          ? 'tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/15'
-          : 'tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40';
-      });
+    function attachQuestionListeners() {
+      const examObj = getActiveExamObj();
+      const tabData = getActiveTabData();
 
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        const isActive = btn.dataset.filter === state.filter;
-        btn.className = isActive
-          ? 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/25 text-amber-300 border border-amber-400/50 cursor-pointer'
-          : 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer';
-      });
-
-      const modeLabel = document.getElementById('revealModeLabel');
-      const modeIcon = document.getElementById('revealModeIcon');
-      if (state.hideAnswersUntilAnswered) {
-        modeIcon.textContent = '🔒';
-        modeLabel.textContent = 'وضع الاختبار: إخفاء الشرح قبل الحل';
-      } else {
-        modeIcon.textContent = '👁️';
-        modeLabel.textContent = 'وضع المذاكرة: إظهار جميع الإجابات';
-      }
-    }
-
-    function attachDynamicListeners() {
-      document.querySelectorAll('.mcq-option-btn').forEach((btn) => {
+      document.querySelectorAll('.mcq-opt-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const qId = btn.dataset.mcqId;
-          const optIdx = Number(btn.dataset.optionIndex);
-          state.answers[qId] = optIdx;
-          const question = MCQ_QUESTIONS.find((item) => item.id === qId);
-          const right = question && optIdx === question.correctIndex;
-          showToast(right ? 'أحسنت! إجابة صحيحة ✓' : 'ليست الصحيحة، راجع الشرح أسفل السؤال');
-          renderQuestions();
-          if (state.summaryVisible) renderSummaryReport();
+          const qId = btn.dataset.qid;
+          const optIdx = Number(btn.dataset.opt);
+          tabData.answers[qId] = optIdx;
+          saveAppState();
+          const q = examObj.mcq.find((item) => item.id === qId);
+          notify(q && optIdx === q.correct ? 'أحسنت! إجابة صحيحة ✓' : 'تم تسجيل إجابتك، راجع القاعدة بالأسفل');
+          renderAll();
         });
       });
 
-      document.querySelectorAll('.tf-option-btn').forEach((btn) => {
+      document.querySelectorAll('.tf-opt-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const qId = btn.dataset.tfId;
-          const val = btn.dataset.tfValue === 'true';
-          state.answers[qId] = val;
-          const question = TF_QUESTIONS.find((item) => item.id === qId);
-          const right = question && val === question.correctAnswer;
-          showToast(right ? 'إجابة موفقة ✓' : 'انتبه للتنبيه النحوي أو الصرفي في الشرح');
-          renderQuestions();
-          if (state.summaryVisible) renderSummaryReport();
+          const qId = btn.dataset.tfid;
+          const boolVal = btn.dataset.tfval === 'true';
+          tabData.answers[qId] = boolVal;
+          saveAppState();
+          const q = examObj.tf.find((item) => item.id === qId);
+          notify(q && boolVal === q.correct ? 'أحسنت! إجابة صحيحة ✓' : 'تم تسجيل إجابتك، راجع القاعدة بالأسفل');
+          renderAll();
         });
       });
 
       const essayTextarea = document.getElementById('essayTextarea');
       if (essayTextarea) {
         essayTextarea.addEventListener('input', (e) => {
-          state.essayText = e.target.value;
-          updateHeaderStats();
+          tabData.essayText = e.target.value;
+          saveAppState();
+          renderHeader();
         });
       }
 
-      const toggleEssayModelBtn = document.getElementById('toggleEssayModelBtn');
-      if (toggleEssayModelBtn) {
-        toggleEssayModelBtn.addEventListener('click', () => {
-          state.essayRevealed = !state.essayRevealed;
-          renderQuestions();
-          updateHeaderStats();
+      const toggleModelEssayBtn = document.getElementById('toggleModelEssayBtn');
+      if (toggleModelEssayBtn) {
+        toggleModelEssayBtn.addEventListener('click', () => {
+          tabData.essayShown = !tabData.essayShown;
+          saveAppState();
+          renderAll();
         });
       }
 
-      const clearEssayBtn = document.getElementById('clearEssayBtn');
-      if (clearEssayBtn) {
-        clearEssayBtn.addEventListener('click', () => {
-          state.essayText = '';
-          state.essayRevealed = false;
-          renderQuestions();
-          showToast('تم مسح نص الإجابة المقالية');
+      const clearEssayTextBtn = document.getElementById('clearEssayTextBtn');
+      if (clearEssayTextBtn) {
+        clearEssayTextBtn.addEventListener('click', () => {
+          tabData.essayText = '';
+          tabData.essayShown = false;
+          saveAppState();
+          renderAll();
+          notify('تم مسح نص السؤال المقالي في هذا التبويب');
         });
       }
 
-      const resetFilterEmptyBtn = document.getElementById('resetFilterEmptyBtn');
-      if (resetFilterEmptyBtn) {
-        resetFilterEmptyBtn.addEventListener('click', () => {
-          state.filter = 'all';
-          renderQuestions();
+      const clearAllFiltersBtn = document.getElementById('clearAllFiltersBtn');
+      if (clearAllFiltersBtn) {
+        clearAllFiltersBtn.addEventListener('click', () => {
+          tabData.statusFilter = 'all';
+          tabData.searchQuery = '';
+          saveAppState();
+          renderAll();
         });
       }
     }
 
-    function restartQuiz() {
-      state.answers = {};
-      state.essayText = '';
-      state.essayRevealed = false;
-      state.filter = 'all';
-      state.summaryVisible = false;
-      renderSummaryReport();
+    function resetActiveTab() {
+      state.tabs[state.activeExam] = createBlankTabState();
+      saveAppState();
+      renderAll();
+      notify(`تمت إعادة تعيين «${getActiveExamObj().title}» فقط ↻`);
+    }
+
+    function renderAll() {
+      renderHeader();
       renderQuestions();
-      showToast('تمت إعادة ضبط الاختبار بالكامل ↻');
+      renderSummary();
     }
 
-    // =========================================================================
-    // 10. تهيئة التطبيق عند التحميل
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeTab = btn.dataset.tab;
-          renderQuestions();
+      document.querySelectorAll('.exam-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.activeExam = tab.dataset.exam;
+          saveAppState();
+          renderAll();
+          notify(`تم فتح «${getActiveExamObj().title}»`);
         });
       });
 
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
+      document.querySelectorAll('.sec-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.filter = btn.dataset.filter;
-          renderQuestions();
+          getActiveTabData().section = btn.dataset.section;
+          saveAppState();
+          renderAll();
         });
       });
 
-      document.getElementById('toggleRevealModeBtn').addEventListener('click', () => {
-        state.hideAnswersUntilAnswered = !state.hideAnswersUntilAnswered;
+      document.querySelectorAll('.status-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          getActiveTabData().statusFilter = btn.dataset.status;
+          saveAppState();
+          renderAll();
+        });
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        getActiveTabData().searchQuery = e.target.value;
+        saveAppState();
         renderQuestions();
-        showToast(
-          state.hideAnswersUntilAnswered
-            ? 'تم تفعيل وضع الاختبار (إخفاء الشرح قبل الإجابة)'
-            : 'تم تفعيل وضع المذاكرة (إظهار جميع الإجابات والشروحات)'
-        );
       });
 
-      document.getElementById('restartQuizBtn').addEventListener('click', restartQuiz);
+      document.getElementById('modeToggleBtn').addEventListener('click', () => {
+        const tabData = getActiveTabData();
+        tabData.studyMode = !tabData.studyMode;
+        saveAppState();
+        renderAll();
+        notify(tabData.studyMode ? 'تم تفعيل وضع المذاكرة السريعة لهذا التبويب' : 'تم تفعيل وضع الاختبار التفاعلي لهذا التبويب');
+      });
 
-      const openSummary = () => {
-        state.summaryVisible = true;
-        renderSummaryReport();
-        document.getElementById('summarySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
+      document.getElementById('resetBtn').addEventListener('click', resetActiveTab);
 
-      document.getElementById('showSummaryBtn').addEventListener('click', openSummary);
-      document.getElementById('bottomSummaryBtn').addEventListener('click', openSummary);
+      document.getElementById('showSummaryBtn').addEventListener('click', () => {
+        getActiveTabData().summaryShown = true;
+        saveAppState();
+        renderSummary();
+        document.getElementById('summaryPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
       document.getElementById('closeSummaryBtn').addEventListener('click', () => {
-        state.summaryVisible = false;
-        renderSummaryReport();
+        getActiveTabData().summaryShown = false;
+        saveAppState();
+        renderSummary();
       });
 
-      renderQuestions();
+      renderAll();
     });
   </script>
 </body>
