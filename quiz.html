@@ -18,9 +18,9 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --ok: #22c55e;
-      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-bg: rgba(34, 197, 94, 0.16);
       --bad: #ef4444;
-      --bad-bg: rgba(239, 68, 68, 0.14);
+      --bad-bg: rgba(239, 68, 68, 0.16);
     }
 
     * {
@@ -176,11 +176,11 @@
     }
 
     .q-card.correct-card {
-      border-color: rgba(34, 197, 94, 0.55);
+      border-color: rgba(34, 197, 94, 0.65);
     }
 
     .q-card.wrong-card {
-      border-color: rgba(239, 68, 68, 0.55);
+      border-color: rgba(239, 68, 68, 0.65);
     }
 
     .q-meta {
@@ -225,7 +225,6 @@
 
     .opt-btn.selected {
       border-color: var(--gold);
-      background: var(--gold-soft);
       font-weight: 700;
     }
 
@@ -290,7 +289,7 @@
     <header class="hero">
       <div class="badge">استعداد الفاينل • مستوى متقدم</div>
       <h1>اختبار المتفوقين في النحو والصرف</h1>
-      <p class="subtitle">40 سؤالًا (30 اختيار من متعدد + 10 صح وخطأ) لقياس دقة الفهم والخلافات النحوية والصرفية.</p>
+      <p class="subtitle">40 سؤالًا (30 اختيار من متعدد + 10 صح وخطأ) مع تصحيح فوري وتوضيح لكل سؤال فور الإجابة.</p>
       <a class="home-link" href="index.html">← العودة إلى الصفحة الرئيسية</a>
     </header>
 
@@ -303,7 +302,7 @@
       </div>
       <div class="actions">
         <button class="btn" id="toggleExplanationsBtn">إظهار/إخفاء الشروح</button>
-        <button class="btn primary" id="gradeBtnTop">اعتماد النتيجة</button>
+        <button class="btn primary" id="gradeBtnTop">ملخص النتيجة</button>
       </div>
     </div>
 
@@ -315,7 +314,7 @@
     <div id="quizContainer"></div>
 
     <div class="footer-submit">
-      <button class="btn primary" id="gradeBtnBottom">تصحيح الاختبار وعرض النتيجة</button>
+      <button class="btn primary" id="gradeBtnBottom">عرض ملخص النتيجة النهائية</button>
       <button class="btn" id="resetBtn">إعادة ضبط الاختبار</button>
     </div>
   </div>
@@ -723,7 +722,7 @@
     ];
 
     const userAnswers = {};
-    let graded = false;
+    let summaryRequested = false;
     let currentFilter = "all";
     let showAllExplanations = false;
 
@@ -732,19 +731,50 @@
     const scoreTitle = document.getElementById("scoreTitle");
     const scoreDetails = document.getElementById("scoreDetails");
 
+    function updateLiveScore(scrollToBox = false) {
+      let correctCount = 0;
+      let mcqCorrect = 0;
+      let tfCorrect = 0;
+      let answeredCount = 0;
+
+      questions.forEach((item) => {
+        if (userAnswers[item.id] !== undefined) {
+          answeredCount++;
+          if (userAnswers[item.id] === item.answer) {
+            correctCount++;
+            if (item.type === "mcq") mcqCorrect++;
+            else tfCorrect++;
+          }
+        }
+      });
+
+      if (answeredCount > 0 || summaryRequested) {
+        const baseCount = summaryRequested ? questions.length : answeredCount;
+        const pct = baseCount > 0 ? Math.round((correctCount / baseCount) * 100) : 0;
+        scoreTitle.textContent = summaryRequested
+          ? `النتيجة الإجمالية: ${correctCount} صحيح من ${questions.length} (${pct}%) — تم الإجابة عن ${answeredCount} سؤال`
+          : `تصحيح فوري: ${correctCount} صحيح من ${answeredCount} مُجاب (${pct}%)`;
+        scoreDetails.textContent = `الاختيار من متعدد: ${mcqCorrect} / 30 — الصح والخطأ: ${tfCorrect} / 10.`;
+        scoreBox.classList.add("show");
+        if (scrollToBox) {
+          scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
     function renderQuiz() {
       quizContainer.innerHTML = "";
       let lastSection = "";
       let visibleCount = 0;
 
-      questions.forEach((item, idx) => {
+      questions.forEach((item) => {
         const userAns = userAnswers[item.id];
         const isAnswered = userAns !== undefined;
         const isCorrect = isAnswered && userAns === item.answer;
 
         if (currentFilter === "mcq" && item.type !== "mcq") return;
         if (currentFilter === "tf" && item.type !== "tf") return;
-        if (currentFilter === "wrong" && (!graded || isCorrect)) return;
+        if (currentFilter === "wrong" && (!isAnswered || isCorrect)) return;
 
         visibleCount++;
 
@@ -758,7 +788,7 @@
 
         const card = document.createElement("div");
         card.className = "q-card";
-        if (graded) {
+        if (isAnswered) {
           card.classList.add(isCorrect ? "correct-card" : "wrong-card");
         }
 
@@ -767,7 +797,7 @@
 
         const meta = document.createElement("div");
         meta.className = "q-meta";
-        meta.innerHTML = `<span>سؤال (${displayNum}) • ${typeLabel}</span><span>${isAnswered ? "تمت الإجابة" : "لم يُجب بعد"}</span>`;
+        meta.innerHTML = `<span>سؤال (${displayNum}) • ${typeLabel}</span><span>${isAnswered ? (isCorrect ? "إجابة صحيحة ✓" : "إجابة خاطئة ✗") : "لم يُجب بعد"}</span>`;
 
         const qText = document.createElement("div");
         qText.className = "q-text";
@@ -786,7 +816,7 @@
             btn.classList.add("selected");
           }
 
-          if (graded) {
+          if (isAnswered) {
             if (optIdx === item.answer) {
               btn.classList.add("is-correct");
             } else if (userAns === optIdx && optIdx !== item.answer) {
@@ -796,6 +826,7 @@
 
           btn.addEventListener("click", () => {
             userAnswers[item.id] = optIdx;
+            updateLiveScore(false);
             renderQuiz();
           });
 
@@ -804,7 +835,7 @@
 
         const expDiv = document.createElement("div");
         expDiv.className = "explanation";
-        if (graded || showAllExplanations) {
+        if (isAnswered || showAllExplanations) {
           expDiv.classList.add("show");
         }
         expDiv.innerHTML = `<span class="exp-label">التوضيح:</span>${item.note}`;
@@ -821,28 +852,6 @@
       }
     }
 
-    function gradeQuiz() {
-      graded = true;
-      let correctCount = 0;
-      let mcqCorrect = 0;
-      let tfCorrect = 0;
-
-      questions.forEach((item) => {
-        if (userAnswers[item.id] === item.answer) {
-          correctCount++;
-          if (item.type === "mcq") mcqCorrect++;
-          else tfCorrect++;
-        }
-      });
-
-      const pct = Math.round((correctCount / questions.length) * 100);
-      scoreTitle.textContent = `نتيجتك: ${correctCount} من ${questions.length} (${pct}%)`;
-      scoreDetails.textContent = `الاختيار من متعدد: ${mcqCorrect} / 30 — الصح والخطأ: ${tfCorrect} / 10. تم إظهار التوضيحات أسفل كل سؤال.`;
-      scoreBox.classList.add("show");
-      renderQuiz();
-      scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
@@ -857,12 +866,19 @@
       renderQuiz();
     });
 
-    document.getElementById("gradeBtnTop").addEventListener("click", gradeQuiz);
-    document.getElementById("gradeBtnBottom").addEventListener("click", gradeQuiz);
+    document.getElementById("gradeBtnTop").addEventListener("click", () => {
+      summaryRequested = true;
+      updateLiveScore(true);
+    });
+
+    document.getElementById("gradeBtnBottom").addEventListener("click", () => {
+      summaryRequested = true;
+      updateLiveScore(true);
+    });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
-      graded = false;
+      summaryRequested = false;
       showAllExplanations = false;
       currentFilter = "all";
       document.querySelectorAll("[data-filter]").forEach((b) => {
